@@ -47,7 +47,7 @@
 
 ---
 
-## 3. Conceptos del dominio — Justificación con U2/U3
+## 3. Conceptos del dominio — Justificación con U2/U3 (8 conceptos)
 
 **Criterio:** Un concepto va en el dominio si (a) tiene identidad propia, (b) participa en reglas/asociaciones con multiplicidad, (c) no es solo dato de otro concepto. Si es solo dato → atributo.
 
@@ -61,12 +61,14 @@
 | 6 | **Busqueda** | **Concepto (evento)** | U3 RF-01: "permitir al usuario ingresar una ubicación y una especialidad... para buscar centros". RF-02: "mostrar una lista de centros que coincidan con la búsqueda". CA-RF-01a/02a: "El usuario realiza la búsqueda → Se muestran...". Evento con identidad (id, fechaHora), entrada (ubicación, especialidad) y salida (resultados). No es dato de Paciente ni Centro. |
 | 7 | **SolicitudTurno** | **Concepto** | U2: "Salida: ...un turno o cita confirmada". "Final: El usuario recibe la confirmación de su turno o cita". U3 RF-06: "permitir solicitar un turno". RF-07: "mostrar un mensaje de confirmación con un folio". RG-01 condiciona su creación. Tiene identidad (folio, fechaHora, estado) y reglas. |
 | 8 | **EstadoSolicitud** | **Enumeración** | U3 RF-06 CA-RF-06a: "Se registra la solicitud y se pasa a la confirmación". CA-RF-06b: "No se registra la solicitud; aparece 'Este centro no tiene disponibilidad'". RF-07: confirmación tras registro. Valores: SOLICITADA, CONFIRMADA, RECHAZADA_SIN_DISPONIBILIDAD, CANCELADA. Valor controlado. |
-| 9 | **Folio** | **Atributo de SolicitudTurno** | U3 RF-07: "mostrar un mensaje de confirmación con un folio". **No dice** que sea objeto persistente separado; puede ser atributo String de SolicitudTurno. No hay mención de "Folio" como entidad en U2/U3. **→ Quitado como concepto, queda como atributo `folio: String` en SolicitudTurno.** |
-| 10 | **PersonalRecepcion** | **Fuera del dominio modelado** | U2: "Otros stakeholders: Personal administrativo y de recepción... Proporciona y actualiza los datos". U3 RG-02: "información... debe ser proporcionada o actualizada por los centros". En TO-BE (U2 Figura 2) está en **carril separado** como actor que actualiza datos. **Decisión de alcance:** El escenario modelado (búsqueda + solicitud turno por paciente) **no usa** a PersonalRecepcion como actor. Su rol (actualizar datos vía RG-02) es operación de mantenimiento, no parte del flujo paciente. **→ Quitado del diagrama de dominio.** |
+| — | **Folio** | **Atributo de SolicitudTurno** | U3 RF-07: "mostrar un mensaje de confirmación con un folio". **No dice** que sea objeto persistente separado; puede ser atributo String de SolicitudTurno. No hay mención de "Folio" como entidad en U2/U3. **→ Quitado como concepto, queda como atributo `folio: String` en SolicitudTurno.** |
+| — | **PersonalRecepcion** | **Fuera del dominio modelado** | U2: "Otros stakeholders: Personal administrativo y de recepción... Proporciona y actualiza los datos". U3 RG-02: "información... debe ser proporcionada o actualizada por los centros". En TO-BE (U2 Figura 2) está en **carril separado** como actor que actualiza datos. **Decisión de alcance:** El escenario modelado (búsqueda + solicitud turno por paciente) **no usa** a PersonalRecepcion como actor. Su rol (actualizar datos vía RG-02) es operación de mantenimiento, no parte del flujo paciente. **→ Quitado del diagrama de dominio.** |
 
 > **Conceptos NO incluidos (y por qué):**
 > - **TiempoEsperaEstimado** / **TiempoTrasladoEstimado**: Son **atributos** de CentroSalud (RF-04, RF-05), no conceptos independientes. U3 RF-04: "mostrar el tiempo estimado de espera de cada centro". RF-05: "mostrar el tiempo estimado de traslado... hasta cada centro".
 > - **ResultadoValidacion**, **CentroSaludDTO**: Son artefactos de diseño (Clases), no conceptos del dominio.
+
+**Total conceptos en dominio: 8** (6 entidades + 2 enumeraciones). Coincide en texto, tabla y diagrama.
 
 ---
 
@@ -201,11 +203,11 @@ classDiagram
 
     %% NOTAS
     note right of Busqueda : RF-01: ubicación + especialidad obligatorias (CA-RF-01b)\nRF-02: resultados 0..* (mín 3 si existen, CA-RF-02b aviso si <3)
-    note right of CentroSalud : RF-03: nivelSaturacion ∈ {BAJO, MEDIO, ALTO} (obligatorio)\nRF-04: tiempoEsperaEstimado opcional ("No disponible")\nRF-05: tiempoTrasladoEstimado opcional (P2)\nRG-02: datos actualizados por PersonalRecepcion (actor externo)
+    note right of CentroSalud : RF-03: nivelSaturacion ∈ {BAJO, MEDIO, ALTO} (obligatorio)\nRF-04: tiempoEsperaEstimado opcional ("No disponible")\nRF-05: tiempoTrasladoEstimado opcional (P2)\nRG-02: datos actualizados por actor externo (PersonalRecepcion)
     note right of SolicitudTurno : RF-06: solo si CentroSalud.tieneDisponibilidad=true (RG-01)\nRF-07: folio (atributo String) al confirmar\nEstado: SOLICITADA → CONFIRMADA | RECHAZADA_SIN_DISPONIBILIDAD
     note right of Paciente : RNF-01 / RG-03: datos personales no expuestos públicamente
     note right of Folio : <<DECISIÓN>> Folio es atributo String de SolicitudTurno (no concepto separado). U3 RF-07: "mostrar un mensaje... con un folio".
-    note right of PersonalRecepcion : <<DECISIÓN DE ALCANCE>> Quitado del dominio. Actor externo (TO-BE carril separado) que actualiza datos vía RG-02. No participa en flujos modelados (búsqueda/solicitud paciente).
+    note right of PersonalRecepcion : <<DECISIÓN DE ALCANCE>> Fuera del dominio. Actor externo (TO-BE carril separado) que actualiza datos vía RG-02. No participa en flujos modelados.
 ```
 
 ---
@@ -225,18 +227,19 @@ classDiagram
 
 ---
 
-## 6. Enlace al original
+## 6. Pendientes de validar (quién decide cada uno, SIN decidirlos aquí)
 
-**Enlace al original:** [PENDIENTE: pegar URL de GitHub del archivo en rama u4-jonnatan-martinez]
+| # | Pendiente | Quién decide |
+|---|---|---|
+| 1 | **Búsqueda → CentroSalud: ¿0..* o 1..*?** (RF-02 "al menos 3 cuando existan"; CA-RF-02b permite <3, ¿permite 0?) | Equipo (ver CA-RF-02b) |
+| 2 | **RG-01: ¿invariante o precondición?** (¿`CentroSalud.tieneDisponibilidad` es invariante del dominio o precondición en `SolicitudTurno`?) | Análisis + Desarrollo |
+| 3 | **EspecialidadMedica: ¿enum o clase?** (¿Catálogo fijo o extensible? U2/U3 no lo especifican) | Análisis + Desarrollo |
+| 4 | **Ubicación del paciente: ¿en Búsqueda o en Paciente?** (RF-05 necesita ubicación paciente para traslado) | Análisis |
+| 5 | **¿RF-05 y RF-07 (P2) entran al MVP?** (Son prioridad 2 en U3) | Coordinación |
+| 6 | **Estado 04 del boceto sin RF** (consulta folio provisional, sin RF propio en U3) | Coordinación |
 
 ---
 
-## 7. Pendientes de validar
+## 7. Enlace al original
 
-- [ ] **Multiplicidad Búsqueda → CentroSalud (resultados):** RF-02 "al menos 3 cuando existan". CA-RF-02b permite <3. ¿Permite 0? **Confirmar 0..* vs 1..*.**
-- [ ] **RG-01 en modelo:** ¿Invariante en CentroSalud (`tieneDisponibilidad`) o precondición en SolicitudTurno? Afecta multiplicidad.
-- [ ] **TiempoEsperaEstimado / TiempoTrasladoEstimado:** Confirmar que son atributos de CentroSalud (no objetos separados). RF-04/RF-05 dicen "mostrar... de cada centro".
-- [ ] **EspecialidadMedica:** ¿Catálogo fijo (enumeración) o extensible (clase)? U2/U3 no lo especifican.
-- [ ] **Ubicación del paciente:** ¿Guardar en Busqueda (por búsqueda) o en Paciente (perfil)? RF-05 necesita ubicación paciente para calcular traslado.
-- [ ] **Datos personales (RNF-01/RG-03):** Qué campos exactamente son "personales" (nombre, contacto, ¿ubicación?). Pendiente P-04 en U3.
-- [ ] Consultar docs/U3 sección B4 (P-01 a P-06) para resolver supuestos.
+**Enlace al original:** [PENDIENTE: pegar URL de GitHub del archivo en rama u4-jonnatan-martinez]
