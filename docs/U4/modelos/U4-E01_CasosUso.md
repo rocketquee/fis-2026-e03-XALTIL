@@ -26,7 +26,7 @@
 
 | UC | Objetivo del actor | RF cubiertos | Por qué existe |
 |---|---|---|---|
-| **UC-01** | **Buscar y ver centros de salud** — El paciente quiere encontrar centros cercanos según su ubicación y especialidad, y ver su saturación, tiempos de espera y traslado para comparar y decidir. | RF-01 (búsqueda + validación), RF-02 (lista ≥3 o aviso), RF-03 (saturación), RF-04 (tiempo espera), RF-05 (tiempo traslado, P2) | Corresponde al **Estado 01 → Estado 02** del boceto U3 (Prototipo). El actor ingresa datos, el sistema valida (CA-RF-01a/b), busca y muestra resultados con toda la información para decisión. |
+| **UC-01** | **Buscar y ver centros de salud** — El paciente quiere encontrar centros cercanos según su ubicación y especialidad, y ver su saturación y tiempo de espera para comparar y decidir. | RF-01 (búsqueda + validación), RF-02 (lista ≥3 o aviso), RF-03 (saturación), RF-04 (tiempo espera), RF-05 (tiempo traslado, P2) | Corresponde al **Estado 01 → Estado 02** del boceto U3 (Prototipo). El actor ingresa datos, el sistema valida (CA-RF-01a/b), busca y muestra resultados con la información para decisión. |
 | **UC-02** | **Solicitar turno en un centro** — El paciente selecciona un centro con disponibilidad y solicita su turno, recibiendo confirmación con folio. | RF-06 (solicitud solo si hay disponibilidad, RG-01), RF-07 (confirmación con folio) | Corresponde al **Estado 02 → Estado 03A/03B** del boceto U3. Incluye la alternativa de error cuando no hay disponibilidad (CA-RF-06b → regresa a resultados). |
 
 > **Personal Recepción** no es actor de estos casos de uso. En el TO-BE (U2) está en un carril separado y su rol es **actualizar datos de ocupación/disponibilidad** (RG-02), lo cual es una operación de mantenimiento del sistema, no un objetivo del paciente.
@@ -56,8 +56,8 @@ useCaseDiagram
     %% - La alternativa "sin disponibilidad → elegir otro" es flujo alternativo de UC-02, no extend
 
     %% NOTAS CON RF Y CRITERIOS
-    note right of UC01 : RF-01: validarEntrada() → CA-RF-01a/b\nRF-02: lista ≥3 o aviso → CA-RF-02a/b\nRF-03: saturación Bajo/Medio/Alto → CA-RF-03\nRF-04: tiempo espera o "No disponible" → CA-RF-04a/b\nRF-05: tiempo traslado (P2) → CA-RF-05a/b\nRNF-01: resultados SIN datos personales (RG-03)
-    note right of UC02 : RF-06: solo si hayDisponibilidad() (RG-01)\nCA-RF-06a (éxito) → confirmación con folio (RF-07)\nCA-RF-06b (sin disp.) → alternativa: elegir otro → vuelve a resultados\nRF-07: confirmación con folio → CA-RF-07
+    note right of UC01 : RF-01: validación entrada → CA-RF-01a/b\nRF-02: lista ≥3 o aviso → CA-RF-02a/b\nRF-03: saturación Bajo/Medio/Alto → CA-RF-03\nRF-04: tiempo espera o "No disponible" → CA-RF-04a/b\nRF-05: tiempo traslado (P2) → CA-RF-05a/b\nRNF-01: resultados SIN datos personales (RG-03)
+    note right of UC02 : RF-06: solo si hay disponibilidad (RG-01)\nCA-RF-06a (éxito) → confirmación con folio (RF-07)\nCA-RF-06b (sin disp.) → alternativa: elegir otro → vuelve a resultados\nRF-07: confirmación con folio → CA-RF-07
 ```
 
 ---
@@ -68,12 +68,12 @@ useCaseDiagram
 
 | Campo | Descripción |
 |---|---|
-| **Objetivo** | El paciente encuentra centros cercanos según ubicación y especialidad, y visualiza su saturación, tiempos de espera y traslado para decidir a cuál ir. |
+| **Objetivo** | El paciente encuentra centros cercanos según ubicación y especialidad, y visualiza su saturación y tiempo de espera para decidir a cuál ir. |
 | **Actor principal** | Paciente / Familiar |
 | **RF cubiertos** | RF-01, RF-02, RF-03, RF-04, RF-05 |
 | **Restricción** | RNF-01: No exponer datos personales (RG-03) |
 | **Antes de comenzar** | Sistema tiene centros registrados con datos actualizados (RG-02) |
-| **Camino principal** | 1. Actor ingresa ubicación y especialidad médica<br>2. Actor presiona "Buscar centros"<br>3. Sistema valida que ambos datos estén presentes (CA-RF-01a)<br>4. Sistema consulta centros que coinciden<br>5. Sistema calcula tiempo de traslado por centro (RF-05, P2)<br>6. Sistema muestra lista con: nombre, ubicación, saturación (Bajo/Medio/Alto), tiempo espera estimado (o "No disponible"), tiempo traslado estimado, disponibilidad<br>7. Actor ve resultados y puede seleccionar uno |
+| **Camino principal** | 1. Actor ingresa ubicación y especialidad médica<br>2. Actor presiona "Buscar centros"<br>3. Sistema valida que ambos datos estén presentes (CA-RF-01a)<br>4. Sistema consulta centros que coinciden<br>5. Sistema muestra lista con: nombre, ubicación, saturación (Bajo/Medio/Alto), tiempo espera estimado (o "No disponible"), tiempo traslado estimado (P2), disponibilidad<br>6. Actor ve resultados y puede seleccionar uno |
 | **Alternativa de error (validación)** | **CA-RF-01b:** Falta ubicación o especialidad → Sistema no busca, muestra texto indicando qué dato falta → Actor corrige y vuelve a paso 2 |
 | **Alternativa (pocos resultados)** | **CA-RF-02b:** Menos de 3 centros coinciden → Sistema muestra los existentes + texto "Pocos resultados disponibles" |
 | **Resultado** | Actor tiene información para decidir a qué centro ir (o saber que no hay opciones) |
@@ -87,9 +87,9 @@ useCaseDiagram
 | **RF cubiertos** | RF-06, RF-07 |
 | **Restricción** | RNF-01: Confirmación sin datos personales (RG-03) |
 | **Antes de comenzar** | Actor ha ejecutado UC-01 y ve al menos un centro con disponibilidad (precondición práctica) |
-| **Camino principal** | 1. Actor selecciona un centro con disponibilidad (botón "Solicitar turno")<br>2. Actor confirma solicitud<br>3. Sistema verifica que el centro tenga disponibilidad (RG-01: `hayDisponibilidad()`)<br>4. Sistema genera folio único<br>5. Sistema registra SolicitudTurno con estado CONFIRMADA<br>6. Sistema muestra confirmación con folio |
+| **Camino principal** | 1. Actor selecciona un centro con disponibilidad (botón "Solicitar turno")<br>2. Actor confirma solicitud<br>3. Sistema verifica disponibilidad del centro (RG-01)<br>4. Sistema genera folio único<br>5. Sistema registra solicitud de turno con estado CONFIRMADA<br>6. Sistema muestra confirmación con folio |
 | **Alternativa de error (sin disponibilidad)** | **CA-RF-06b (RG-01):** Centro seleccionado no tiene disponibilidad → Sistema muestra "Este centro no tiene disponibilidad" + botón "Elegir otro centro" → Actor elige otro centro y repite desde UC-01 (flujo alternativo, no extend) |
-| **Resultado** | SolicitudTurno registrada con folio, estado CONFIRMADA |
+| **Resultado** | Solicitud de turno registrada con folio, estado CONFIRMADA |
 
 ---
 
