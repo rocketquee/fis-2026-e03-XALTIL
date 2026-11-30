@@ -47,28 +47,30 @@
 
 ---
 
-## 3. Conceptos del dominio (10 conceptos) — Justificación con U2/U3
+## 3. Conceptos del dominio — Justificación con U2/U3
 
-| # | Concepto | ¿Es concepto del dominio? | Justificación (cita U2/U3) | Estado |
-|---|---|---|---|---|
-| 1 | **Paciente** | **SÍ** | U2: "Usuario directo: Pacientes y familiares que necesitan atención médica oportuna" (Tabla Delimitación). U3 RF-06/RF-07: paciente solicita turno y recibe folio. RG-03: protege datos de paciente. | Respaldo directo |
-| 2 | **CentroSalud** | **SÍ** | U2: "Área u organización: Centros de salud (hospitales y clínicas)". U2: "Entrada: ...datos de ocupación y disponibilidad que comparten los centros de salud". U3 RG-02: centros proveen datos. RF-02/03/04/05/06: centros son el objeto de búsqueda y solicitud. | Respaldo directo |
-| 3 | **Ubicación** | **SÍ** | U2: "Inicio: El usuario entra... y busca un centro de salud según su ubicación". U2: "Entrada: Ubicación del usuario". U3 RF-01: "ingresar una ubicación". RF-05: "tiempo estimado de traslado desde la ubicación ingresada". | Respaldo directo |
-| 4 | **EspecialidadMedica** | **SÍ** | U2: "Inicio: ...busca un centro de salud según su ubicación y la especialidad que necesita". U2: "Entrada: ...especialidad requerida". U3 RF-01: "ingresar una... especialidad médica". RF-02: centros coinciden con búsqueda (implícita especialidad). | Respaldo directo |
-| 5 | **NivelSaturacion** | **SÍ** (enumeración) | U2: "Requisito: El sistema debe permitir visualizar el nivel de saturación...". U2 Prueba: "nivel de saturación (Bajo, Medio, Alto)". U3 RF-03: "mostrar el nivel de saturación... con las categorías Bajo, Medio o Alto". CA-RF-03: "Cada centro muestra 'Bajo', 'Medio' o 'Alto'". | Respaldo directo |
-| 6 | **Busqueda** | **SÍ** (evento) | U3 RF-01: "permitir al usuario ingresar una ubicación y una especialidad... para buscar centros". RF-02: "mostrar una lista de centros que coincidan con la búsqueda". CA-RF-01a/02a: "El usuario realiza la búsqueda → Se muestran...". Derivado de RF-01/02 como evento que los dispara. | Derivado de RF |
-| 7 | **SolicitudTurno** | **SÍ** | U2: "Salida: ...un turno o cita confirmada". U2: "Final: El usuario recibe la confirmación de su turno o cita". U3 RF-06: "permitir solicitar un turno". RF-07: "mostrar un mensaje de confirmación con un folio". RG-01: condiciona la solicitud. | Respaldo directo |
-| 8 | **EstadoSolicitud** | **SÍ** (enumeración) | U3 RF-06 CA-RF-06a: "Se registra la solicitud y se pasa a la confirmación". CA-RF-06b: "No se registra la solicitud; aparece 'Este centro no tiene disponibilidad'". RF-07: confirmación tras registro. Implícito: SOLICITADA, CONFIRMADA, RECHAZADA_SIN_DISPONIBILIDAD. | Derivado de RF |
-| 9 | **Folio** | **PENDIENTE** | U3 RF-07: "mostrar un mensaje de confirmación con un folio". **No dice** que sea objeto persistente separado; puede ser atributo String de SolicitudTurno. No hay mención de "Folio" como entidad en U2/U3. | **Marcar pendiente** |
-| 10 | **PersonalRecepcion** | **PENDIENTE** | U2: "Otros stakeholders: Personal administrativo y de recepción... Proporciona y actualiza los datos de ocupación y disponibilidad". U3 RG-02: "información... debe ser proporcionada o actualizada por los centros". En TO-BE (U2 Figura 2) está en **carril separado** como actor que actualiza datos. **¿Es concepto del dominio o actor externo?** En modelo de dominio suele ir si el sistema gestiona sus credenciales/acciones; aquí parece actor externo que alimenta datos vía API/evento. | **Marcar pendiente** |
+**Criterio:** Un concepto va en el dominio si (a) tiene identidad propia, (b) participa en reglas/asociaciones con multiplicidad, (c) no es solo dato de otro concepto. Si es solo dato → atributo.
+
+| # | Candidato | Decisión | Justificación (cita U2/U3) |
+|---|---|---|---|
+| 1 | **Paciente** | **Concepto** | U2: "Usuario directo: Pacientes y familiares que necesitan atención médica oportuna". U3 RF-06/RF-07: paciente solicita turno y recibe folio. RG-03: protege datos de paciente. Tiene identidad y reglas propias. |
+| 2 | **CentroSalud** | **Concepto** | U2: "Área u organización: Centros de salud (hospitales y clínicas)". "Entrada: ...datos de ocupación y disponibilidad que comparten los centros". U3 RG-02: centros proveen datos. RF-02/03/04/05/06: centros son objeto de búsqueda y solicitud. |
+| 3 | **Ubicación** | **Concepto** | U2: "Inicio: El usuario entra... y busca un centro de salud según su ubicación". "Entrada: Ubicación del usuario". U3 RF-01: "ingresar una ubicación". RF-05: "tiempo estimado de traslado desde la ubicación ingresada". Tiene identidad (coordenadas + texto) y se usa en 2 contextos (búsqueda y centro). |
+| 4 | **EspecialidadMedica** | **Concepto** | U2: "Inicio: ...busca un centro de salud según su ubicación y la especialidad que necesita". "Entrada: ...especialidad requerida". U3 RF-01: "ingresar una... especialidad médica". RF-02: centros coinciden con búsqueda. Catálogo compartido por centros y búsquedas. |
+| 5 | **NivelSaturacion** | **Enumeración** | U2: "Requisito: El sistema debe permitir visualizar el nivel de saturación...". Prueba: "nivel de saturación (Bajo, Medio, Alto)". U3 RF-03: "mostrar el nivel de saturación... con las categorías Bajo, Medio o Alto". CA-RF-03: "Cada centro muestra 'Bajo', 'Medio' o 'Alto'". Valor controlado, no entidad. |
+| 6 | **Busqueda** | **Concepto (evento)** | U3 RF-01: "permitir al usuario ingresar una ubicación y una especialidad... para buscar centros". RF-02: "mostrar una lista de centros que coincidan con la búsqueda". CA-RF-01a/02a: "El usuario realiza la búsqueda → Se muestran...". Evento con identidad (id, fechaHora), entrada (ubicación, especialidad) y salida (resultados). No es dato de Paciente ni Centro. |
+| 7 | **SolicitudTurno** | **Concepto** | U2: "Salida: ...un turno o cita confirmada". "Final: El usuario recibe la confirmación de su turno o cita". U3 RF-06: "permitir solicitar un turno". RF-07: "mostrar un mensaje de confirmación con un folio". RG-01 condiciona su creación. Tiene identidad (folio, fechaHora, estado) y reglas. |
+| 8 | **EstadoSolicitud** | **Enumeración** | U3 RF-06 CA-RF-06a: "Se registra la solicitud y se pasa a la confirmación". CA-RF-06b: "No se registra la solicitud; aparece 'Este centro no tiene disponibilidad'". RF-07: confirmación tras registro. Valores: SOLICITADA, CONFIRMADA, RECHAZADA_SIN_DISPONIBILIDAD, CANCELADA. Valor controlado. |
+| 9 | **Folio** | **Atributo de SolicitudTurno** | U3 RF-07: "mostrar un mensaje de confirmación con un folio". **No dice** que sea objeto persistente separado; puede ser atributo String de SolicitudTurno. No hay mención de "Folio" como entidad en U2/U3. **→ Quitado como concepto, queda como atributo `folio: String` en SolicitudTurno.** |
+| 10 | **PersonalRecepcion** | **Fuera del dominio modelado** | U2: "Otros stakeholders: Personal administrativo y de recepción... Proporciona y actualiza los datos". U3 RG-02: "información... debe ser proporcionada o actualizada por los centros". En TO-BE (U2 Figura 2) está en **carril separado** como actor que actualiza datos. **Decisión de alcance:** El escenario modelado (búsqueda + solicitud turno por paciente) **no usa** a PersonalRecepcion como actor. Su rol (actualizar datos vía RG-02) es operación de mantenimiento, no parte del flujo paciente. **→ Quitado del diagrama de dominio.** |
 
 > **Conceptos NO incluidos (y por qué):**
 > - **TiempoEsperaEstimado** / **TiempoTrasladoEstimado**: Son **atributos** de CentroSalud (RF-04, RF-05), no conceptos independientes. U3 RF-04: "mostrar el tiempo estimado de espera de cada centro". RF-05: "mostrar el tiempo estimado de traslado... hasta cada centro".
-> - **EstadoSolicitud** ya está como enumeración (concepto 8).
+> - **ResultadoValidacion**, **CentroSaludDTO**: Son artefactos de diseño (Clases), no conceptos del dominio.
 
 ---
 
-## 4. Diagrama de Dominio (Mermaid) — 10 conceptos
+## 4. Diagrama de Dominio (Mermaid) — 8 conceptos (6 entidades + 2 enumeraciones)
 
 ```mermaid
 classDiagram
@@ -77,35 +79,35 @@ classDiagram
 
     class Paciente {
         <<concepto>>
-        + id : String
-        + nombre : String
-        + contacto : String
+        id : String
+        nombre : String
+        contacto : String
     }
 
     class CentroSalud {
         <<concepto>>
-        + id : String
-        + nombre : String
-        + ubicacion : Ubicacion
-        + especialidades : EspecialidadMedica[*]
-        + nivelSaturacion : NivelSaturacion
-        + tiempoEsperaEstimado : Integer [minutos]
-        + tiempoTrasladoEstimado : Integer [minutos]
-        + tieneDisponibilidad : Boolean
+        id : String
+        nombre : String
+        ubicacion : Ubicacion
+        especialidades : EspecialidadMedica[*]
+        nivelSaturacion : NivelSaturacion
+        tiempoEsperaEstimado : Integer
+        tiempoTrasladoEstimado : Integer
+        tieneDisponibilidad : Boolean
     }
 
     class Ubicacion {
         <<concepto>>
-        + latitud : Double
-        + longitud : Double
-        + direccionTexto : String
+        latitud : Double
+        longitud : Double
+        direccionTexto : String
     }
 
     class EspecialidadMedica {
         <<concepto>>
-        + codigo : String
-        + nombre : String
-        + descripcion : String
+        codigo : String
+        nombre : String
+        descripcion : String
     }
 
     class NivelSaturacion {
@@ -117,20 +119,20 @@ classDiagram
 
     class Busqueda {
         <<concepto>>
-        + id : String
-        + fechaHora : DateTime
-        + ubicacionIngresada : Ubicacion
-        + especialidadRequerida : EspecialidadMedica
-        + resultados : CentroSalud[*]
+        id : String
+        fechaHora : DateTime
+        ubicacionIngresada : Ubicacion
+        especialidadRequerida : EspecialidadMedica
+        resultados : CentroSalud[*]
     }
 
     class SolicitudTurno {
         <<concepto>>
-        + folio : String
-        + fechaHoraSolicitud : DateTime
-        + estado : EstadoSolicitud
-        + paciente : Paciente [1]
-        + centroSalud : CentroSalud [1]
+        folio : String
+        fechaHoraSolicitud : DateTime
+        estado : EstadoSolicitud
+        paciente : Paciente [1]
+        centroSalud : CentroSalud [1]
     }
 
     class EstadoSolicitud {
@@ -141,90 +143,85 @@ classDiagram
         CANCELADA
     }
 
-    class Folio {
-        <<concepto>>
-        <<PENDIENTE: ¿objeto separado o atributo de SolicitudTurno?>>
-        + valor : String
-        + fechaGeneracion : DateTime
-    }
-
-    class PersonalRecepcion {
-        <<concepto>>
-        <<PENDIENTE: ¿actor externo o concepto del dominio?>>
-        + id : String
-        + nombre : String
-        + centroSalud : CentroSalud [1]
-        + rol : String
-    }
-
-    %% ASOCIACIONES CON MULTIPLICIDADES JUSTIFICADAS
+    %% ASOCIACIONES CON MULTIPLICIDADES JUSTIFICADAS (pregunta en ambos sentidos + regla)
     
-    %% Paciente realiza Búsqueda (0..* búsquedas por paciente)
+    %% Paciente -- Busqueda
+    %% ¿Cuántas búsquedas puede hacer un paciente? 0..* (RF-01: puede buscar múltiples veces)
+    %% ¿A qué paciente pertenece una búsqueda? 1 (cada búsqueda la hace un paciente)
     Paciente "1" -- "0..*" Busqueda : realiza >
     
-    %% Búsqueda usa 1 ubicación ingresada y 1 especialidad (RF-01: ambos obligatorios)
+    %% Busqueda -- Ubicacion (entrada)
+    %% ¿Cuántas ubicaciones ingresa una búsqueda? 1 (RF-01: una ubicación obligatoria)
+    %% ¿Cuántas búsquedas usan una ubicación? 0..* (una ubicación puede usarse en muchas búsquedas)
     Busqueda "1" -- "1" Ubicacion : usa ubicacionIngresada >
+    
+    %% Busqueda -- EspecialidadMedica (entrada)
+    %% ¿Cuántas especialidades ingresa una búsqueda? 1 (RF-01: una especialidad obligatoria)
+    %% ¿Cuántas búsquedas usan una especialidad? 0..* (una especialidad puede usarse en muchas búsquedas)
     Busqueda "1" -- "1" EspecialidadMedica : usa especialidadRequerida >
     
-    %% Búsqueda produce 0..* resultados (RF-02: ≥3 cuando existan; CA-RF-02b permite <3, incluso 0)
+    %% Busqueda -- CentroSalud (resultados)
+    %% ¿Cuántos centros devuelve una búsqueda? 0..* (RF-02: ≥3 cuando existan; CA-RF-02b permite <3, incluso 0)
+    %% ¿En cuántas búsquedas aparece un centro? 0..* (un centro puede aparecer en muchas búsquedas)
     Busqueda "1" -- "0..*" CentroSalud : produce resultados >
     
-    %% CentroSalud tiene 1 ubicación (U2: "centros de salud más cercanos a la ubicación")
+    %% CentroSalud -- Ubicacion (propia)
+    %% ¿Cuántas ubicaciones tiene un centro? 1 (U2: "centros de salud más cercanos a la ubicación" implica ubicación única)
+    %% ¿Cuántos centros tiene una ubicación? 1 (en el modelo, una ubicación identifica un centro; si hay varios en misma dirección, son ubicaciones distintas)
     CentroSalud "1" -- "1" Ubicacion : tiene >
     
-    %% CentroSalud ofrece 0..* especialidades (U2: "especialidad que necesita")
+    %% CentroSalud -- EspecialidadMedica (oferta)
+    %% ¿Cuántas especialidades ofrece un centro? 0..* (un centro puede ofrecer múltiples especialidades)
+    %% ¿En cuántos centros se ofrece una especialidad? 0..* (una especialidad se ofrece en múltiples centros)
     CentroSalud "*" -- "*" EspecialidadMedica : ofrece >
     
-    %% CentroSalud tiene 1 nivel de saturación (RF-03: obligatorio Bajo/Medio/Alto)
+    %% CentroSalud -- NivelSaturacion
+    %% ¿Cuántos niveles de saturación tiene un centro? 1 (RF-03: obligatorio Bajo/Medio/Alto)
+    %% ¿A cuántos centros aplica un nivel? 0..* (muchos centros pueden tener el mismo nivel)
     CentroSalud "1" -- "1" NivelSaturacion : tiene >
     
-    %% CentroSalud tiene tiempoEsperaEstimado (0..1: RF-04 "indicar 'No disponible' cuando no exista")
-    %% CentroSalud tiene tiempoTrasladoEstimado (0..1: RF-05 P2, puede no calcularse)
-    %% Modelados como atributos en CentroSalud, no asociaciones separadas
+    %% CentroSalud -- (atributos: tiempoEsperaEstimado 0..1, tiempoTrasladoEstimado 0..1, tieneDisponibilidad)
+    %% Modelados como atributos, no asociaciones separadas (ver justificación en tabla conceptos)
     
-    %% PersonalRecepcion trabaja en 1 CentroSalud (U2: carril "Personal recepción/admin")
-    PersonalRecepcion "1" -- "1" CentroSalud : trabaja en >
-    
-    %% PersonalRecepcion actualiza datos de ocupación de centros (RG-02)
-    PersonalRecepcion "1" -- "*" CentroSalud : actualiza datos ocupación >
-    
-    %% Paciente solicita 0..* SolicitudTurno
+    %% Paciente -- SolicitudTurno
+    %% ¿Cuántas solicitudes puede hacer un paciente? 0..* (puede solicitar turnos en diferentes momentos/centros)
+    %% ¿A qué paciente pertenece una solicitud? 1 (cada solicitud es de un paciente)
     Paciente "1" -- "0..*" SolicitudTurno : solicita >
     
-    %% SolicitudTurno es para 1 CentroSalud (RG-01: solo si hay disponibilidad)
+    %% SolicitudTurno -- CentroSalud
+    %% ¿En cuántos centros se hace una solicitud? 1 (RG-01: solicitud es para un centro específico)
+    %% ¿Cuántas solicitudes tiene un centro? 0..* (un centro puede recibir muchas solicitudes)
+    %% RG-01 condiciona: solo si CentroSalud.tieneDisponibilidad = true
     SolicitudTurno "1" -- "1" CentroSalud : en >
     
-    %% SolicitudTurno tiene 1 estado
+    %% SolicitudTurno -- EstadoSolicitud
+    %% ¿Cuántos estados tiene una solicitud? 1 (en un momento dado)
+    %% ¿A cuántas solicitudes aplica un estado? 0..* (muchas solicitudes pueden estar en mismo estado)
     SolicitudTurno "1" -- "1" EstadoSolicitud : tiene >
-    
-    %% SolicitudTurno genera 1 Folio (RF-07) — PENDIENTE: ¿objeto o atributo?
-    SolicitudTurno "1" -- "1" Folio : genera >
 
     %% NOTAS
     note right of Busqueda : RF-01: ubicación + especialidad obligatorias (CA-RF-01b)\nRF-02: resultados 0..* (mín 3 si existen, CA-RF-02b aviso si <3)
-    note right of CentroSalud : RF-03: nivelSaturacion ∈ {BAJO, MEDIO, ALTO} (obligatorio)\nRF-04: tiempoEsperaEstimado opcional ("No disponible")\nRF-05: tiempoTrasladoEstimado opcional (P2)\nRG-02: datos actualizados por PersonalRecepcion
-    note right of SolicitudTurno : RF-06: solo si CentroSalud.tieneDisponibilidad=true (RG-01)\nRF-07: folio al confirmar\nEstado: SOLICITADA → CONFIRMADA | RECHAZADA_SIN_DISPONIBILIDAD
+    note right of CentroSalud : RF-03: nivelSaturacion ∈ {BAJO, MEDIO, ALTO} (obligatorio)\nRF-04: tiempoEsperaEstimado opcional ("No disponible")\nRF-05: tiempoTrasladoEstimado opcional (P2)\nRG-02: datos actualizados por PersonalRecepcion (actor externo)
+    note right of SolicitudTurno : RF-06: solo si CentroSalud.tieneDisponibilidad=true (RG-01)\nRF-07: folio (atributo String) al confirmar\nEstado: SOLICITADA → CONFIRMADA | RECHAZADA_SIN_DISPONIBILIDAD
     note right of Paciente : RNF-01 / RG-03: datos personales no expuestos públicamente
-    note right of Folio : <<PENDIENTE>> RF-07 dice "mostrar folio", no "persistir objeto Folio". ¿Atributo String de SolicitudTurno?
-    note right of PersonalRecepcion : <<PENDIENTE>> U2 carril separado + RG-02. ¿Actor externo que alimenta datos (no concepto del dominio)?
+    note right of Folio : <<DECISIÓN>> Folio es atributo String de SolicitudTurno (no concepto separado). U3 RF-07: "mostrar un mensaje... con un folio".
+    note right of PersonalRecepcion : <<DECISIÓN DE ALCANCE>> Quitado del dominio. Actor externo (TO-BE carril separado) que actualiza datos vía RG-02. No participa en flujos modelados (búsqueda/solicitud paciente).
 ```
 
 ---
 
-## 5. Glosario de conceptos y multiplicidades
+## 5. Glosario de conceptos y multiplicidades (con regla que respalda cada una)
 
-| Concepto | Descripción | Multiplicidades clave | Reglas / RF asociados | Respaldo U2/U3 |
+| Concepto | Descripción | Multiplicidades clave (pregunta ambos sentidos + regla) | Reglas / RF | Respaldo U2/U3 |
 |---|---|---|---|---|
-| **Paciente** | Persona que busca atención | 1 Paciente → 0..* Búsqueda<br>1 Paciente → 0..* SolicitudTurno | RNF-01/RG-03: datos no públicos | U2: "Usuario directo: Pacientes..."<br>U3: RF-06, RF-07, RG-03 |
-| **CentroSalud** | Hospital o clínica | 1 Centro → 1 Ubicación<br>1 Centro → * Especialidad<br>1 Centro → 1 NivelSaturación<br>Atributos: tiempoEspera, tiempoTraslado, tieneDisponibilidad | RF-02, RF-03, RF-04, RF-05, RF-06<br>RG-02: datos los provee el centro | U2: "Centros de salud... comparten datos"<br>U3: RF-02 a RF-06, RG-02 |
-| **Ubicación** | Coordenadas + texto dirección | 1 Búsqueda → 1 Ubicación ingresada<br>1 Centro → 1 Ubicación | RF-01 (entrada), RF-05 (cálculo traslado) | U2: "Ubicación del usuario", "centros más cercanos"<br>U3: RF-01, RF-05 |
-| **EspecialidadMedica** | Especialidad médica (ej. Cardiología) | 1 Búsqueda → 1 Especialidad<br>* Centro ↔ * Especialidad | RF-01 (entrada), RF-02 (filtro) | U2: "especialidad que necesita", "especialidad requerida"<br>U3: RF-01 |
-| **NivelSaturacion** | Enumeración: BAJO, MEDIO, ALTO | 1 Centro → 1 NivelSaturacion | RF-03 (obligatorio) | U2 Prueba: "Bajo, Medio, Alto"<br>U3: RF-03, CA-RF-03 |
-| **Busqueda** | Evento de búsqueda del paciente | 1 Búsqueda → 1 Ubicación + 1 Especialidad<br>1 Búsqueda → 0..* Centro (resultados) | RF-01, RF-02 | U3: RF-01 "buscar centros", RF-02 "coincidan con la búsqueda", CA-RF-01a/02a |
-| **SolicitudTurno** | Solicitud de turno registrada | 1 Paciente → 0..* Solicitud<br>1 Solicitud → 1 Centro<br>1 Solicitud → 1 Estado<br>1 Solicitud → 1 Folio | RF-06 (condición disponibilidad)<br>RF-07 (folio)<br>RG-01 | U2: "Salida: un turno o cita confirmada"<br>U3: RF-06, RF-07, RG-01 |
-| **EstadoSolicitud** | Enumeración: SOLICITADA, CONFIRMADA, RECHAZADA_SIN_DISPONIBILIDAD, CANCELADA | 1 Solicitud → 1 Estado | RF-06 (CA-RF-06a/b), RF-07 | U3: CA-RF-06a "se registra", CA-RF-06b "no se registra", RF-07 "confirmación" |
-| **Folio** | Identificador único de confirmación | 1 Solicitud → 1 Folio | RF-07 | U3: RF-07 "mensaje... con un folio" **<<PENDIENTE: objeto o atributo?>>** |
-| **PersonalRecepcion** | Personal que actualiza datos del centro | 1 Personal → 1 Centro (trabaja en)<br>1 Personal → * Centro (actualiza) | RG-02 | U2: "Personal administrativo... Proporciona y actualiza datos"<br>U3: RG-02 **<<PENDIENTE: actor externo?>>** |
+| **Paciente** | Persona que busca atención | **1 Paciente → 0..* Búsqueda** (¿Cuántas búsquedas? 0..*. ¿De quién es la búsqueda? 1 Paciente). **1 Paciente → 0..* SolicitudTurno** (¿Cuántas solicitudes? 0..*. ¿De quién? 1 Paciente) | RNF-01/RG-03: datos no públicos | U2: "Usuario directo: Pacientes..."<br>U3: RF-06, RF-07, RG-03 |
+| **CentroSalud** | Hospital o clínica | **1 Centro → 1 Ubicación** (¿Ubicaciones por centro? 1. ¿Centros por ubicación? 1). **1 Centro → * EspecialidadMedica** (¿Especialidades por centro? 0..*. ¿Centros por especialidad? 0..*). **1 Centro → 1 NivelSaturacion** (¿Nivel por centro? 1. ¿Centros por nivel? 0..*). | RF-02, RF-03, RF-04, RF-05, RF-06<br>RG-02: datos los provee el centro | U2: "Centros de salud... comparten datos"<br>U3: RF-02 a RF-06, RG-02 |
+| **Ubicación** | Coordenadas + texto dirección | **1 Búsqueda → 1 Ubicación** (¿Ubicación por búsqueda? 1. ¿Búsquedas por ubicación? 0..*). **1 CentroSalud → 1 Ubicación** (¿Ubicación por centro? 1. ¿Centros por ubicación? 1). | RF-01 (entrada), RF-05 (cálculo traslado) | U2: "Ubicación del usuario", "centros más cercanos"<br>U3: RF-01, RF-05 |
+| **EspecialidadMedica** | Especialidad médica (ej. Cardiología) | **1 Búsqueda → 1 EspecialidadMedica** (¿Especialidad por búsqueda? 1. ¿Búsquedas por especialidad? 0..*). **1 CentroSalud → * EspecialidadMedica** (¿Especialidades por centro? 0..*. ¿Centros por especialidad? 0..*). | RF-01 (entrada), RF-02 (filtro) | U2: "especialidad que necesita", "especialidad requerida"<br>U3: RF-01 |
+| **NivelSaturacion** | Enumeración: BAJO, MEDIO, ALTO | **1 CentroSalud → 1 NivelSaturacion** (¿Nivel por centro? 1. ¿Centros por nivel? 0..*). | RF-03 (obligatorio) | U2 Prueba: "Bajo, Medio, Alto"<br>U3: RF-03, CA-RF-03 |
+| **Busqueda** | Evento de búsqueda del paciente | **1 Busqueda → 1 Ubicacion + 1 EspecialidadMedica** (entradas obligatorias RF-01). **1 Busqueda → 0..* CentroSalud** (resultados RF-02: ≥3 o menos). | RF-01, RF-02 | U3: RF-01 "buscar centros", RF-02 "coincidan con la búsqueda", CA-RF-01a/02a |
+| **SolicitudTurno** | Solicitud de turno registrada | **1 Paciente → 0..* SolicitudTurno** (¿Solicitudes por paciente? 0..*. ¿Paciente por solicitud? 1). **1 SolicitudTurno → 1 CentroSalud** (¿Centro por solicitud? 1 RG-01. ¿Solicitudes por centro? 0..*). **1 SolicitudTurno → 1 EstadoSolicitud** (¿Estado por solicitud? 1. ¿Solicitudes por estado? 0..*). | RF-06 (condición disponibilidad)<br>RF-07 (folio)<br>RG-01 | U2: "Salida: un turno o cita confirmada"<br>U3: RF-06, RF-07, RG-01 |
+| **EstadoSolicitud** | Enumeración: SOLICITADA, CONFIRMADA, RECHAZADA_SIN_DISPONIBILIDAD, CANCELADA | **1 SolicitudTurno → 1 EstadoSolicitud** (¿Estado por solicitud? 1. ¿Solicitudes por estado? 0..*). | RF-06 (CA-RF-06a/b), RF-07 | U3: CA-RF-06a "se registra", CA-RF-06b "no se registra", RF-07 "confirmación" |
 
 ---
 
@@ -236,8 +233,6 @@ classDiagram
 
 ## 7. Pendientes de validar
 
-- [ ] **Folio (concepto 9):** ¿Objeto separado o atributo `String` de `SolicitudTurno`? U3 RF-07 solo dice "mostrar folio". **Marcado PENDIENTE en diagrama.**
-- [ ] **PersonalRecepcion (concepto 10):** En TO-BE (U2) está en carril separado. RG-02 dice centros actualizan datos. ¿Es actor externo (no concepto del dominio) que llama API/evento? **Marcado PENDIENTE en diagrama.**
 - [ ] **Multiplicidad Búsqueda → CentroSalud (resultados):** RF-02 "al menos 3 cuando existan". CA-RF-02b permite <3. ¿Permite 0? **Confirmar 0..* vs 1..*.**
 - [ ] **RG-01 en modelo:** ¿Invariante en CentroSalud (`tieneDisponibilidad`) o precondición en SolicitudTurno? Afecta multiplicidad.
 - [ ] **TiempoEsperaEstimado / TiempoTrasladoEstimado:** Confirmar que son atributos de CentroSalud (no objetos separados). RF-04/RF-05 dicen "mostrar... de cada centro".
