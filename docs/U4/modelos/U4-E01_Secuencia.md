@@ -6,8 +6,6 @@
 **Autor:** Ortiz Saucedo Jesús Adan (Desarrollo) 
 **Rama:** `u4-Jesus-Ortiz`
 
-> **NOTA:** Este archivo es una **plantilla mínima**. El contenido completo lo elaborará Desarrollo (Jesús) en su rama `u4-jesus-ortiz`. Ver borrador guardado en `~/borradores-u4/desarrollo/U4-E01_Secuencia.md`.
-
 ---
 
 ## 1. Referencias de origen
