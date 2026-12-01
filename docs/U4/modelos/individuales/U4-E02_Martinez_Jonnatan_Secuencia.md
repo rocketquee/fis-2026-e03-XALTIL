@@ -65,12 +65,12 @@
 
 ---
 
-## 3. Diagrama de Secuencia (Mermaid) — acotado con `alt` para error
+## 3. Diagrama de Secuencia (Mermaid) — Flujo principal + alternativas con `alt`
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Paciente
+    actor Paciente as "Paciente / Familiar"
     participant Sistema as "Sistema XALTIL"
     participant CentroSalud as "CentroSalud (datos)"
 
@@ -78,52 +78,44 @@ sequenceDiagram
     %% FLUJO PRINCIPAL: BÚSQUEDA EXITOSA (CA-RF-01a + CA-RF-02a)
     %% ==========================================
     
-    rect rgb(230, 245, 230)
-        note right of Paciente: Estado 01 · Inicio\nIngresa ubicación + especialidad\nPresiona "Buscar centros"
-        Paciente->>Sistema: buscarCentros(ubicacion, especialidad)
+    note right of Paciente: Estado 01 — Inicio\nIngresa ubicación y especialidad\nPresiona "Buscar centros"
+    
+    Paciente->>Sistema: buscarCentros(ubicacion, especialidad)
+    
+    Sistema->>Sistema: validarEntrada(ubicacion, especialidad)
+    
+    alt [entradas válidas] CA-RF-01a
+        Sistema-->>Paciente: validación exitosa
         
-        Sistema->>Sistema: validarEntrada(ubicacion, especialidad)
-        alt [entradas válidas] CA-RF-01a
-            Sistema-->>Paciente: validación exitosa
-            
-            Sistema->>CentroSalud: consultarCentros(ubicacion, especialidad)
-            CentroSalud-->>Sistema: centros coincidentes (size ≥ 3)
-            
-            Sistema-->>Paciente: lista centros con saturación, espera, disponibilidad
-            
-            note right of Paciente: Estado 02 · Acción\nLista ≥3 centros con:\n- Nombre, ubicación\n- Saturación (Bajo/Medio/Alto) RF-03\n- Tiempo espera estimado RF-04\n- Disponibilidad (botón "Solicitar turno" si true)
-        end
+        Sistema->>CentroSalud: consultarCentros(ubicacion, especialidad)
+        CentroSalud-->>Sistema: centros coincidentes (size ≥ 3)
+        
+        Sistema-->>Paciente: lista centros con saturación, espera, disponibilidad
+        
+        note right of Paciente: Estado 02 — Acción\nLista ≥3 centros con:\n• Nombre, ubicación\n• Saturación (Bajo/Medio/Alto) RF-03\n• Tiempo espera estimado RF-04\n• Disponibilidad (botón "Solicitar turno" si true)
+    else [falta ubicación y/o especialidad] CA-RF-01b
+        %% ALTERNATIVA 1: Validación fallida
+        Sistema-->>Paciente: error validación {mensajeError}
+        
+        note right of Paciente: Mensaje específico según qué falta:\n• "Debe ingresar una ubicación"\n• "Debe seleccionar una especialidad"\n• "Debe ingresar ubicación y especialidad"
+        
+        Paciente->>Paciente: Corrige dato(s) faltante(s)
+        Paciente->>Sistema: buscarCentros(ubicacionCorregida, especialidadCorregida)
+        %% Vuelve a validación (bucle implícito hasta éxito)
     end
 
     %% ==========================================
-    %% ALTERNATIVA 1: VALIDACIÓN FALLIDA (CA-RF-01b)
+    %% ALTERNATIVA 2: Pocos resultados (CA-RF-02b)
+    %% Se evalúa DESPUÉS de validación exitosa, en el mismo flujo
     %% ==========================================
     
-    rect rgb(255, 235, 235)
-        alt [falta ubicación o especialidad] CA-RF-01b
-            Sistema->>Sistema: validarEntrada(ubicacion, especialidad)
-            Sistema-->>Paciente: error validación {mensajeError}
-            
-            note right of Paciente: Mensaje de error específico:\n- "Debe ingresar una ubicación"\n- "Debe seleccionar una especialidad"\n- "Debe ingresar ubicación y especialidad"
-            Paciente->>Paciente: Corrige datos faltantes
-            Paciente->>Sistema: buscarCentros(ubicacionCorregida, especialidadCorregida)
-            %% Vuelve al flujo principal (validación exitosa)
-        end
-    end
-
-    %% ==========================================
-    %% ALTERNATIVA 2: POCO RESULTADOS (CA-RF-02b)
-    %% ==========================================
-    
-    rect rgb(255, 248, 230)
-        alt [centros encontrados < 3] CA-RF-02b
-            Sistema->>CentroSalud: consultarCentros(ubicacion, especialidad)
-            CentroSalud-->>Sistema: centros coincidentes (size = 1 o 2)
-            
-            Sistema-->>Paciente: lista centros (<3) + aviso "Pocos resultados disponibles"
-            
-            note right of Paciente: Estado 02 · Lista con 1-2 centros\n+ Texto: "Solo se encontraron X centros para su búsqueda"
-        end
+    alt [centros encontrados < 3] CA-RF-02b
+        Sistema->>CentroSalud: consultarCentros(ubicacion, especialidad)
+        CentroSalud-->>Sistema: centros coincidentes (size = 1 o 2)
+        
+        Sistema-->>Paciente: lista centros (<3) + aviso "Solo se encontraron X centros"
+        
+        note right of Paciente: Estado 02 — Lista con 1-2 centros\n+ Texto: "Solo se encontraron X centros para su búsqueda"
     end
 ```
 
