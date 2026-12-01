@@ -65,59 +65,29 @@
 
 ---
 
-## 3. Diagrama de Secuencia (Mermaid) — Flujo principal + alternativas con `alt`
+## 3. Diagrama de Secuencia (Mermaid) — RF-01 y RF-02 (salida del mismo flujo)
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Paciente as "Paciente / Familiar"
-    participant Sistema as "Sistema XALTIL"
-    participant CentroSalud as "CentroSalud (datos)"
+    actor P as "Paciente / Familiar"
+    participant S as "Sistema XALTIL"
 
-    %% ==========================================
-    %% FLUJO PRINCIPAL: BÚSQUEDA EXITOSA (CA-RF-01a + CA-RF-02a)
-    %% ==========================================
-    
-    note right of Paciente: Estado 01 — Inicio\nIngresa ubicación y especialidad\nPresiona "Buscar centros"
-    
-    Paciente->>Sistema: buscarCentros(ubicacion, especialidad)
-    
-    Sistema->>Sistema: validarEntrada(ubicacion, especialidad)
-    
-    alt [entradas válidas] CA-RF-01a
-        Sistema-->>Paciente: validación exitosa
-        
-        Sistema->>CentroSalud: consultarCentros(ubicacion, especialidad)
-        CentroSalud-->>Sistema: centros coincidentes (size ≥ 3)
-        
-        Sistema-->>Paciente: lista centros con saturación, espera, disponibilidad
-        
-        note right of Paciente: Estado 02 — Acción\nLista ≥3 centros con:\n• Nombre, ubicación\n• Saturación (Bajo/Medio/Alto) RF-03\n• Tiempo espera estimado RF-04\n• Disponibilidad (botón "Solicitar turno" si true)
-    else [falta ubicación y/o especialidad] CA-RF-01b
-        %% ALTERNATIVA 1: Validación fallida
-        Sistema-->>Paciente: error validación {mensajeError}
-        
-        note right of Paciente: Mensaje específico según qué falta:\n• "Debe ingresar una ubicación"\n• "Debe seleccionar una especialidad"\n• "Debe ingresar ubicación y especialidad"
-        
-        Paciente->>Paciente: Corrige dato(s) faltante(s)
-        Paciente->>Sistema: buscarCentros(ubicacionCorregida, especialidadCorregida)
-        %% Vuelve a validación (bucle implícito hasta éxito)
-    end
-
-    %% ==========================================
-    %% ALTERNATIVA 2: Pocos resultados (CA-RF-02b)
-    %% Se evalúa DESPUÉS de validación exitosa, en el mismo flujo
-    %% ==========================================
-    
-    alt [centros encontrados < 3] CA-RF-02b
-        Sistema->>CentroSalud: consultarCentros(ubicacion, especialidad)
-        CentroSalud-->>Sistema: centros coincidentes (size = 1 o 2)
-        
-        Sistema-->>Paciente: lista centros (<3) + aviso "Solo se encontraron X centros"
-        
-        note right of Paciente: Estado 02 — Lista con 1-2 centros\n+ Texto: "Solo se encontraron X centros para su búsqueda"
+    P->>S: Ingresar ubicación y especialidad
+    S->>S: Validar datos de entrada
+    alt Datos incompletos o inválidos (CA-RF-01b)
+        S-->>P: Mostrar aviso: qué dato falta
+    else Datos válidos (CA-RF-01a)
+        S->>S: Buscar centros que coinciden
+        alt Hay 3 o más centros (CA-RF-02a)
+            S-->>P: Mostrar lista de centros
+        else Hay menos de 3 centros (CA-RF-02b)
+            S-->>P: Mostrar lista y aviso de pocos resultados
+        end
     end
 ```
+
+![Secuencia E02](../img/U4-E02_Martinez_Jonnatan_Secuencia.png)
 
 ---
 
