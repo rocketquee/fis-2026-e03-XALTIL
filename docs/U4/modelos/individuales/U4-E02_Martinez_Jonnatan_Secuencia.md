@@ -14,8 +14,8 @@
 
 | Elemento | Referencia |
 |---|---|
-| **RF principal (U3)** | **RF-01**: Buscar por ubicación y especialidad (validar entrada obligatoria) |
-| **RF de salida (mismo flujo, U3)** | **RF-02**: Mostrar lista de centros (≥3 o aviso de pocos resultados) — *Salida de la misma operación de búsqueda. CA-RF-01a: "El sistema ejecuta la búsqueda y muestra la lista de resultados"; CA-RF-02a/b: lista ≥3 o aviso <3* |
+| **RF principal (U3)** | **RF-01**: "El sistema debe permitir al usuario ingresar una ubicación y una especialidad médica para buscar centros de salud, y avisar con texto cuando falte alguno de los dos datos." (U3-E01 §E, tabla Requisitos) |
+| **RF de salida (mismo flujo, U3)** | **RF-02**: "El sistema debe mostrar una lista de centros de salud que coincidan con la búsqueda (al menos tres cuando existan) e informar si hay menos resultados." (U3-E01 §E, tabla Requisitos) — *Salida de la misma operación de búsqueda. CA-RF-01a: "El sistema ejecuta la búsqueda y muestra la lista de resultados"; CA-RF-02a/b: lista ≥3 o aviso <3* |
 | **Capacidad** | CAP-01: Búsqueda de centros |
 | **Proceso TO-BE (U2)** | Carriles: Paciente/familiar → Sistema XALTIL (búsqueda y lista) |
 | **Boceto U3** | Estado 01 (Inicio) → Estado 02 (Acción: lista resultados) |
@@ -38,30 +38,28 @@
 
 ### Flujo principal (éxito — CA-RF-01a + CA-RF-02a)
 
-| Paso | Actor/Sistema | Acción | Respuesta observable |
-|---|---|---|---|
-| 1 | Paciente | Ingresa ubicación y especialidad médica | Datos capturados en UI |
-| 2 | Paciente | Presiona "Buscar centros" | — |
-| 3 | Sistema | Valida que ambos datos estén presentes | — |
-| 4 | Sistema | Consulta centros coincidentes por ubicación y especialidad | — |
-| 5 | Sistema | Retorna **lista ≥3 centros** con: nombre, ubicación, saturación (Bajo/Medio/Alto), tiempo espera estimado (o "No disponible"), disponibilidad | **Estado 02 del boceto U3**: Lista visible con datos para decisión + botón "Solicitar turno" por centro con disponibilidad |
+| Paso | Actor/Sistema | Acción | Respuesta observable | Mensaje en diagrama |
+|---|---|---|---|---|
+| 1 | Paciente | Ingresa ubicación y especialidad médica | Datos capturados en UI | `P->>S: Ingresar ubicación y especialidad` |
+| 2 | Sistema | Valida que ambos datos estén presentes | — | `S->>S: Validar datos de entrada` |
+| 3 | Sistema | Busca centros coincidentes por ubicación y especialidad | — | `S->>S: Buscar centros que coinciden` |
+| 4 | Sistema | Retorna **lista ≥3 centros** con: nombre, ubicación, saturación (Bajo/Medio/Alto), tiempo espera estimado (o "No disponible"), disponibilidad | **Estado 02 del boceto U3**: Lista visible con datos para decisión + botón "Solicitar turno" por centro con disponibilidad | `S-->>P: Mostrar lista de centros` |
 
 ### Alternativa 1 - Validación fallida (CA-RF-01b)
 
-| Paso | Actor/Sistema | Acción | Respuesta observable |
-|---|---|---|---|
-| 1 | Paciente | Omite ubicación y/o especialidad | — |
-| 2 | Paciente | Presiona "Buscar centros" | — |
-| 3 | Sistema | Valida entrada → detecta dato(s) faltante(s) | — |
-| 4 | Sistema | Retorna error con **mensaje específico** indicando qué falta | Texto: "Debe ingresar una ubicación" / "Debe seleccionar una especialidad" / "Debe ingresar ubicación y especialidad" |
-| 5 | Paciente | Corrige dato(s) faltante(s) y reintenta (vuelve a paso 1) | — |
+| Paso | Actor/Sistema | Acción | Respuesta observable | Mensaje en diagrama |
+|---|---|---|---|---|
+| 1 | Paciente | Omite ubicación y/o especialidad | — | `P->>S: Ingresar ubicación y especialidad` |
+| 2 | Sistema | Valida entrada → detecta dato(s) faltante(s) | — | `S->>S: Validar datos de entrada` |
+| 3 | Sistema | Retorna error con **mensaje específico** indicando qué falta | Texto: "Debe ingresar una ubicación" / "Debe seleccionar una especialidad" / "Debe ingresar ubicación y especialidad" | `S-->>P: Mostrar aviso: qué dato falta` |
+| 4 | Paciente | Corrige dato(s) faltante(s) y reintenta (vuelve a paso 1) | — | (bucle implícito) |
 
 ### Alternativa 2 - Pocos resultados (CA-RF-02b)
 
-| Paso | Actor/Sistema | Acción | Respuesta observable |
-|---|---|---|---|
-| 1-4 | (Igual a flujo principal pasos 1-4) | Búsqueda válida, pero sistema encuentra 1-2 centros | — |
-| 5 | Sistema | Retorna **lista <3 centros** + aviso | **Estado 02 del boceto U3**: Lista con 1-2 centros + texto "Solo se encontraron X centros para su búsqueda" |
+| Paso | Actor/Sistema | Acción | Respuesta observable | Mensaje en diagrama |
+|---|---|---|---|---|
+| 1-3 | (Igual a flujo principal pasos 1-3) | Búsqueda válida, pero sistema encuentra 1-2 centros | — | `P->>S: Ingresar...` → `S->>S: Validar...` → `S->>S: Buscar...` |
+| 4 | Sistema | Retorna **lista <3 centros** + aviso | **Estado 02 del boceto U3**: Lista con 1-2 centros + texto "Solo se encontraron X centros para su búsqueda" | `S-->>P: Mostrar lista y aviso de pocos resultados` |
 
 ---
 
@@ -104,15 +102,17 @@ sequenceDiagram
 
 ---
 
-## 5. Diccionario de datos del escenario (solo conceptos del dominio)
+## 5. Diccionario de datos del escenario (conceptos del dominio usados)
 
-| Elemento | Tipo (concepto dominio) | Descripción | Reglas / Validaciones | Origen |
-|---|---|---|---|---|
-| **ubicacion** | Ubicacion | Coordenadas (lat, lng) + texto dirección | Obligatoria (RF-01) | Dominio |
-| **especialidad** | EspecialidadMedica | Código + nombre (ej. "MED-GEN", "Medicina General") | Obligatoria (RF-01). Debe existir en catálogo | Dominio |
-| **ResultadoValidacion** | (propuesta Clases) | `{valido: Boolean, mensajeError: String}` | Si `valido=false`, `mensajeError` especifica **qué dato falta** (CA-RF-01b) | RF-01 |
-| **CentroSalud (resultado)** | CentroSalud | `{id, nombre, ubicacion, nivelSaturacion, tiempoEsperaEstimado, tieneDisponibilidad}` | `nivelSaturacion ∈ {BAJO, MEDIO, ALTO}` (NivelSaturacion) | RF-02, RF-03, RF-04 |
-| **aviso "Pocos resultados"** | String | Texto informativo cuando size < 3 | CA-RF-02b: "Solo se encontraron X centros para su búsqueda" | RF-02 |
+| Concepto dominio | Responsabilidad en este escenario | Atributo / Operación propuesta (para Clases — decide Desarrollo) | Origen |
+|---|---|---|---|
+| **Busqueda** | Evento que captura la entrada (ubicación + especialidad) y produce la lista de resultados | `buscar(Ubicacion, EspecialidadMedica): ListaCentrosResultado` — *propuesta para Clases* | RF-01, RF-02 |
+| **Ubicacion** | Entrada obligatoria de la búsqueda (coordenadas + texto); también atributo de CentroSalud para su ubicación física | `latitud: Double`, `longitud: Double`, `direccionTexto: String` — *atributos de dominio* | RF-01, RF-05 |
+| **EspecialidadMedica** | Entrada obligatoria de la búsqueda (código + nombre); catálogo compartido con CentroSalud | `codigo: String`, `nombre: String` — *atributos de dominio* | RF-01, RF-02 |
+| **CentroSalud** | Entidad resultado: cada centro devuelto lleva su saturación, tiempo de espera y disponibilidad | `nivelSaturacion: NivelSaturacion`, `tiempoEsperaEstimado: Integer?`, `tieneDisponibilidad: Boolean` — *atributos de dominio* | RF-02, RF-03, RF-04 |
+| **NivelSaturacion** | Enumeración controlada (BAJO, MEDIO, ALTO) que clasifica cada CentroSalud en la lista | `enum {BAJO, MEDIO, ALTO}` — *dominio* | RF-03, CA-RF-03 |
+
+> **Nota:** `ResultadoValidacion`, `ListaCentrosResultado`, `CentroSaludDTO` son **artefactos de diseño (Clases)**, no conceptos del dominio. Quedan a criterio de Desarrollo en su diagrama de Clases.
 
 ---
 
@@ -125,6 +125,8 @@ sequenceDiagram
 | **Sin RF-05 / CalculadorTraslado en E02** | Mi E02 es solo RF-01. RF-05 es P2 y no está en mi alcance individual. Si MVP lo incluye, Desarrollo lo modela en secuencia de equipo. | ✅ Aplicada |
 | **Participante "Sistema XALTIL" (no clases técnicas)** | En análisis no se definen clases técnicas (BuscadorCentros, etc.). El secuencia usa "Sistema XALTIL" como participante genérico; Desarrollo decide la estructura interna. | ✅ Aplicada |
 | **Mensaje de error específico (qué falta)** | CA-RF-01b: "aparece un texto que indica qué dato falta". No genérico "datos incompletos". | ✅ Aplicada |
+
+**Alcance de la revisión preliminar:** Este E02 cubre exclusivamente RF-01 (búsqueda + validación) y RF-02 como salida observable del mismo flujo, según CA-RF-01a. Quedan fuera: RF-03/04 (saturación/espera — las modela Desarrollo en secuencia de equipo y E02 de Jesús/Jorge), RF-05 (traslado, P2 — E02 de Emmanuel), RF-06/07 (solicitud/folio — secuencia de equipo). No hay autoevaluación "PASS"; la validación corresponde al revisor del PR.
 
 ---
 
@@ -139,6 +141,7 @@ sequenceDiagram
 - [ ] **Coherencia con Clases (E01):** Cada operación propuesta debe existir en `U4-E01_Clases.md` (Desarrollo la completa en su rama).
 - [ ] **RF-02 como salida de RF-01:** Confirmar que la operación `buscar()` retorna directamente la lista (no búsqueda + segunda llamada).
 - [ ] **Multiplicidad resultados:** CA-RF-02a "≥3 cuando existan". ¿El sistema muestra TODOS los centros coincidentes o solo 3? Definir en Clases.
+- [ ] **Caso de cero centros:** CA-RF-02b dice "coinciden menos de tres centros" y "se muestran los centros existentes". ¿Permite 0 centros? No especificado en U3.
 - [ ] **Catálogo de especialidades:** ¿Fijo o configurable? ¿Validación contra catálogo en `validarEntrada`?
 - [ ] **Orden de resultados:** ¿Por saturación (menor primero)? ¿Por distancia? ¿Por tiempo total? No especificado en RF.
 - [ ] **Paginación:** Si hay muchos centros (ej. 20), ¿se pagina? RF-02 no lo menciona.
