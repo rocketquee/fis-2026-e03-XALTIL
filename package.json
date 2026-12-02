@@ -1,0 +1,7 @@
+{
+  "devDependencies": {
+    "jsdom": "31.0.1",
+    "mermaid": "12.4.1",
+    "puppeteer": "26.0.0"
+  }
+}

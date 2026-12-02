@@ -74,10 +74,14 @@
 
 ## 4. Diagrama de Dominio (Mermaid) — 8 conceptos (6 entidades + 2 enumeraciones)
 
+### Diagrama: Modelo conceptual — 8 conceptos del dominio
+
+Enlace al original: https://github.com/usuario/fis-2026-e03-XALTIL/blob/u4-jonnatan-martinez/docs/U4/modelos/U4-E01_Dominio.md
+
 ```mermaid
 classDiagram
     %% CONCEPTOS PRINCIPALES DEL DOMINIO
-    %% (Sin métodos, sin pantallas, sin símbolos +/-)
+    %% (Sin metodos, sin pantallas, sin simbolos +/-)
 
     class Paciente {
         <<concepto>>
@@ -113,7 +117,7 @@ classDiagram
     }
 
     class NivelSaturacion {
-        <<enumeración>>
+        <<enumeracion>>
         BAJO
         MEDIO
         ALTO
@@ -138,76 +142,25 @@ classDiagram
     }
 
     class EstadoSolicitud {
-        <<enumeración>>
+        <<enumeracion>>
         SOLICITADA
         CONFIRMADA
         RECHAZADA_SIN_DISPONIBILIDAD
         CANCELADA
     }
 
-    %% ASOCIACIONES CON MULTIPLICIDADES JUSTIFICADAS (pregunta en ambos sentidos + regla)
+    %% ASOCIACIONES CON MULTIPLICIDADES JUSTIFICADAS
     
-    %% Paciente -- Busqueda
-    %% ¿Cuántas búsquedas puede hacer un paciente? 0..* (RF-01: puede buscar múltiples veces)
-    %% ¿A qué paciente pertenece una búsqueda? 1 (cada búsqueda la hace un paciente)
     Paciente "1" -- "0..*" Busqueda : realiza >
-    
-    %% Busqueda -- Ubicacion (entrada)
-    %% ¿Cuántas ubicaciones ingresa una búsqueda? 1 (RF-01: una ubicación obligatoria)
-    %% ¿Cuántas búsquedas usan una ubicación? 0..* (una ubicación puede usarse en muchas búsquedas)
     Busqueda "1" -- "1" Ubicacion : usa ubicacionIngresada >
-    
-    %% Busqueda -- EspecialidadMedica (entrada)
-    %% ¿Cuántas especialidades ingresa una búsqueda? 1 (RF-01: una especialidad obligatoria)
-    %% ¿Cuántas búsquedas usan una especialidad? 0..* (una especialidad puede usarse en muchas búsquedas)
     Busqueda "1" -- "1" EspecialidadMedica : usa especialidadRequerida >
-    
-    %% Busqueda -- CentroSalud (resultados)
-    %% ¿Cuántos centros devuelve una búsqueda? 0..* (RF-02: ≥3 cuando existan; CA-RF-02b permite <3, incluso 0)
-    %% ¿En cuántas búsquedas aparece un centro? 0..* (un centro puede aparecer en muchas búsquedas)
     Busqueda "1" -- "0..*" CentroSalud : produce resultados >
-    
-    %% CentroSalud -- Ubicacion (propia)
-    %% ¿Cuántas ubicaciones tiene un centro? 1 (U2: "centros de salud más cercanos a la ubicación" implica ubicación única)
-    %% ¿Cuántos centros tiene una ubicación? 1 (en el modelo, una ubicación identifica un centro; si hay varios en misma dirección, son ubicaciones distintas)
     CentroSalud "1" -- "1" Ubicacion : tiene >
-    
-    %% CentroSalud -- EspecialidadMedica (oferta)
-    %% ¿Cuántas especialidades ofrece un centro? 0..* (un centro puede ofrecer múltiples especialidades)
-    %% ¿En cuántos centros se ofrece una especialidad? 0..* (una especialidad se ofrece en múltiples centros)
     CentroSalud "*" -- "*" EspecialidadMedica : ofrece >
-    
-    %% CentroSalud -- NivelSaturacion
-    %% ¿Cuántos niveles de saturación tiene un centro? 1 (RF-03: obligatorio Bajo/Medio/Alto)
-    %% ¿A cuántos centros aplica un nivel? 0..* (muchos centros pueden tener el mismo nivel)
     CentroSalud "1" -- "1" NivelSaturacion : tiene >
-    
-    %% CentroSalud -- (atributos: tiempoEsperaEstimado 0..1, tiempoTrasladoEstimado 0..1, tieneDisponibilidad)
-    %% Modelados como atributos, no asociaciones separadas (ver justificación en tabla conceptos)
-    
-    %% Paciente -- SolicitudTurno
-    %% ¿Cuántas solicitudes puede hacer un paciente? 0..* (puede solicitar turnos en diferentes momentos/centros)
-    %% ¿A qué paciente pertenece una solicitud? 1 (cada solicitud es de un paciente)
     Paciente "1" -- "0..*" SolicitudTurno : solicita >
-    
-    %% SolicitudTurno -- CentroSalud
-    %% ¿En cuántos centros se hace una solicitud? 1 (RG-01: solicitud es para un centro específico)
-    %% ¿Cuántas solicitudes tiene un centro? 0..* (un centro puede recibir muchas solicitudes)
-    %% RG-01 condiciona: solo si CentroSalud.tieneDisponibilidad = true
     SolicitudTurno "1" -- "1" CentroSalud : en >
-    
-    %% SolicitudTurno -- EstadoSolicitud
-    %% ¿Cuántos estados tiene una solicitud? 1 (en un momento dado)
-    %% ¿A cuántas solicitudes aplica un estado? 0..* (muchas solicitudes pueden estar en mismo estado)
     SolicitudTurno "1" -- "1" EstadoSolicitud : tiene >
-
-    %% NOTAS
-    note right of Busqueda : RF-01: ubicación + especialidad obligatorias (CA-RF-01b)\nRF-02: resultados 0..* (mín 3 si existen, CA-RF-02b aviso si <3)
-    note right of CentroSalud : RF-03: nivelSaturacion ∈ {BAJO, MEDIO, ALTO} (obligatorio)\nRF-04: tiempoEsperaEstimado opcional ("No disponible")\nRF-05: tiempoTrasladoEstimado opcional (P2)\nRG-02: datos actualizados por actor externo (PersonalRecepcion)
-    note right of SolicitudTurno : RF-06: solo si CentroSalud.tieneDisponibilidad=true (RG-01)\nRF-07: folio (atributo String) al confirmar\nEstado: SOLICITADA → CONFIRMADA | RECHAZADA_SIN_DISPONIBILIDAD
-    note right of Paciente : RNF-01 / RG-03: datos personales no expuestos públicamente
-    note right of Folio : <<DECISIÓN>> Folio es atributo String de SolicitudTurno (no concepto separado). U3 RF-07: "mostrar un mensaje... con un folio".
-    note right of PersonalRecepcion : <<DECISIÓN DE ALCANCE>> Fuera del dominio. Actor externo (TO-BE carril separado) que actualiza datos vía RG-02. No participa en flujos modelados.
 ```
 
 ---

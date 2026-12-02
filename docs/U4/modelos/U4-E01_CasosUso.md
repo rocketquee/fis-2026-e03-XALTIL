@@ -35,29 +35,35 @@
 
 ## 3. Diagrama de Casos de Uso (Mermaid)
 
-```mermaid
-useCaseDiagram
-    %% ACTORES (fuera del límite del sistema)
-    actor "Paciente / Familiar" as Paciente
+### Diagrama: Casos de uso — Paciente y sistema XALTIL
 
-    %% LÍMITE DEL SISTEMA
-    package "XALTIL" {
-        %% CASOS DE USO - Objetivos de usuario
-        usecase "UC-01: Buscar y ver centros de salud" as UC01
-        usecase "UC-02: Solicitar turno en centro" as UC02
-    }
+Enlace al original: https://github.com/usuario/fis-2026-e03-XALTIL/blob/u4-jonnatan-martinez/docs/U4/modelos/U4-E01_CasosUso.md
+
+```mermaid
+flowchart LR
+    %% ACTOR (fuera del subgraph del sistema)
+    actor_paciente[("Paciente / Familiar")]
+
+    %% SISTEMA XALTIL
+    subgraph sistema["XALTIL"]
+        UC01(("UC-01: Buscar y ver centros de salud"))
+        UC02(("UC-02: Solicitar turno en centro"))
+    end
 
     %% RELACIONES ACTOR - CASO DE USO
-    Paciente --> UC01
-    Paciente --> UC02
-
-    %% NO hay include/extend entre UC-01 y UC-02:
-    %% - UC-01 es precondición práctica de UC-02 (se documenta en ficha UC-02)
-    %% - La alternativa "sin disponibilidad → elegir otro" es flujo alternativo de UC-02, no extend
+    actor_paciente --> UC01
+    actor_paciente --> UC02
 
     %% NOTAS CON RF Y CRITERIOS
-    note right of UC01 : RF-01: validación entrada → CA-RF-01a/b\nRF-02: lista ≥3 o aviso → CA-RF-02a/b\nRF-03: saturación Bajo/Medio/Alto → CA-RF-03\nRF-04: tiempo espera o "No disponible" → CA-RF-04a/b\nRF-05: tiempo traslado (P2) → CA-RF-05a/b\nRNF-01: resultados SIN datos personales (RG-03)
-    note right of UC02 : RF-06: solo si hay disponibilidad (RG-01)\nCA-RF-06a (éxito) → confirmación con folio (RF-07)\nCA-RF-06b (sin disp.) → alternativa: elegir otro → vuelve a resultados\nRF-07: confirmación con folio → CA-RF-07
+    note1[["RF-01: validacion entrada -> CA-RF-01a/b\nRF-02: lista >=3 o aviso -> CA-RF-02a/b\nRF-03: saturacion Bajo/Medio/Alto -> CA-RF-03\nRF-04: tiempo espera o No disponible -> CA-RF-04a/b\nRF-05: tiempo traslado (P2) -> CA-RF-05a/b\nRNF-01: resultados SIN datos personales (RG-03)"]]
+    note2[["RF-06: solo si hay disponibilidad (RG-01)\nCA-RF-06a (exito) -> confirmacion con folio (RF-07)\nCA-RF-06b (sin disp.) -> alternativa: elegir otro -> vuelve a resultados\nRF-07: confirmacion con folio -> CA-RF-07"]]
+    
+    UC01 -.-> note1
+    UC02 -.-> note2
+
+    %% ESTILOS (sin colores personalizados, solo estructura)
+    classDef nota fill:none,stroke:none,color:inherit;
+    class note1,note2 nota;
 ```
 
 ---
