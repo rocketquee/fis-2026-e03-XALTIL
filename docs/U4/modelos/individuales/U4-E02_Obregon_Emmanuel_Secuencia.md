@@ -104,7 +104,7 @@ sequenceDiagram
 
 - U3-E02 de Emmanuel Obregón Estrada, “Obtención y redacción de requisites”, RF-05 y aceptación. https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/docs/u3-emmanuel-obregon/docs/U3/U3_E02_EmmanuelObregon_Obtenci%C3%B3nyRedacci%C3%B3n.pdf 
 - U3-E01, “Especificación de requisitos — XALTIL”, RF-05, CA-RF-05a/b, N-04 y CAP-02. https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U3/U3-E01_XALTIL_Requisitos.md 
-- U4-E01, modelo de dominio de XALTIL, conceptos Busqueda, Ubicacion y CentroSalud.
+- U4-E01, modelo de dominio de XALTIL, conceptos Busqueda, Ubicacion y CentroSalud. https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/u4-emmanuel-obregon/docs/U4/modelos/U4-E01_Dominio.md
 - Borrador de Desarrollo de U4-E01, operaciones propuestas para BuscadorCentros, CalculadorTraslado y CentroSaludDTO. https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/U4-E01_XALTIL_ModeloAnalisis.pdf 
 - Instrucciones de U4-E02, escenario individual, secuencia, diccionario y decisión/revisión.
 
