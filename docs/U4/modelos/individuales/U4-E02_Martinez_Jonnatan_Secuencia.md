@@ -67,7 +67,7 @@
 
 ### Diagrama: Secuencia — Búsqueda y validación (RF-01 / RF-02)
 
-Enlace al original: https://github.com/usuario/fis-2026-e03-XALTIL/blob/u4-jonnatan-martinez/docs/U4/modelos/individuales/U4-E02_Martinez_Jonnatan_Secuencia.md
+Enlace al original: https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/modelos/individuales/U4-E02_Martinez_Jonnatan_Secuencia.md
 
 ```mermaid
 sequenceDiagram
@@ -136,7 +136,7 @@ sequenceDiagram
 
 ## 7. Enlace al original
 
-**Enlace al original:** [PENDIENTE: pegar URL de GitHub del archivo en rama u4-jonnatan-martinez]
+**Enlace al original:** https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/modelos/individuales/U4-E02_Martinez_Jonnatan_Secuencia.md
 
 ---
 
