@@ -37,7 +37,7 @@
 
 ### Diagrama: Casos de uso — Paciente y sistema XALTIL
 
-Enlace al original: https://github.com/usuario/fis-2026-e03-XALTIL/blob/u4-jonnatan-martinez/docs/U4/modelos/U4-E01_CasosUso.md
+Enlace al original: https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/modelos/U4-E01_CasosUso.md
 
 ```mermaid
 flowchart LR
@@ -53,17 +53,6 @@ flowchart LR
     %% RELACIONES ACTOR - CASO DE USO
     actor_paciente --> UC01
     actor_paciente --> UC02
-
-    %% NOTAS CON RF Y CRITERIOS
-    note1[["RF-01: validacion entrada -> CA-RF-01a/b\nRF-02: lista >=3 o aviso -> CA-RF-02a/b\nRF-03: saturacion Bajo/Medio/Alto -> CA-RF-03\nRF-04: tiempo espera o No disponible -> CA-RF-04a/b\nRF-05: tiempo traslado (P2) -> CA-RF-05a/b\nRNF-01: resultados SIN datos personales (RG-03)"]]
-    note2[["RF-06: solo si hay disponibilidad (RG-01)\nCA-RF-06a (exito) -> confirmacion con folio (RF-07)\nCA-RF-06b (sin disp.) -> alternativa: elegir otro -> vuelve a resultados\nRF-07: confirmacion con folio -> CA-RF-07"]]
-    
-    UC01 -.-> note1
-    UC02 -.-> note2
-
-    %% ESTILOS (sin colores personalizados, solo estructura)
-    classDef nota fill:none,stroke:none,color:inherit;
-    class note1,note2 nota;
 ```
 
 ---
@@ -101,7 +90,7 @@ flowchart LR
 
 ## 5. Enlace al original
 
-**Enlace al original:** [PENDIENTE: pegar URL de GitHub del archivo en rama u4-jonnatan-martinez]
+**Enlace al original:** https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/modelos/U4-E01_CasosUso.md
 
 ---
 
