@@ -144,3 +144,6 @@ sequenceDiagram
 - [ ] **Datos insuficientes:** Confirmar que el sistema muestre «No disponible» cuando no sea posible realizar una estimación.
 - [ ] **Privacidad:** Comprobar que la información utilizada no exponga datos personales de los pacientes.
 - [ ] **Validación con el boceto:** Confirmar que el Estado 02 muestre correctamente el tiempo estimado de espera de cada centro.
+
+## 9. Uso de IA
+Utilice herramienta de inteligencia artificial Gemini como apoyo para la organizacion y redaccion del documento. ajusté las sugerencias conforme a los requisitos y criterios del proyecto XALTIL antes de incorporarlas al archivo final.
