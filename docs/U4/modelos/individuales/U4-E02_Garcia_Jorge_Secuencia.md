@@ -130,7 +130,7 @@ sequenceDiagram
 
 ## 7. Enlace al original
 
-**Enlace al original:** [PENDIENTE: pegar URL de GitHub del archivo en la rama correspondiente].
+**Enlace al original:** (https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/u4-Jorge-Garcia/docs/U4/modelos/individuales/U4-E02_Garcia_Jorge_Secuencia.md)
 
 ---
 
