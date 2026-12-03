@@ -65,19 +65,23 @@
 
 ## 3. Diagrama de Secuencia (Mermaid) — RF-01 y RF-02 (salida del mismo flujo)
 
+### Diagrama: Secuencia — Búsqueda y validación (RF-01 / RF-02)
+
+Enlace al original: https://github.com/usuario/fis-2026-e03-XALTIL/blob/u4-jonnatan-martinez/docs/U4/modelos/individuales/U4-E02_Martinez_Jonnatan_Secuencia.md
+
 ```mermaid
 sequenceDiagram
     autonumber
     actor P as "Paciente / Familiar"
     participant S as "Sistema XALTIL"
 
-    P->>S: Ingresar ubicación y especialidad
+    P->>S: Ingresar ubicacion y especialidad
     S->>S: Validar datos de entrada
-    alt Datos incompletos o inválidos (CA-RF-01b)
-        S-->>P: Mostrar aviso: qué dato falta
-    else Datos válidos (CA-RF-01a)
+    alt Datos incompletos o invalidos (CA-RF-01b)
+        S-->>P: Mostrar aviso: que dato falta
+    else Datos validos (CA-RF-01a)
         S->>S: Buscar centros que coinciden
-        alt Hay 3 o más centros (CA-RF-02a)
+        alt Hay 3 o mas centros (CA-RF-02a)
             S-->>P: Mostrar lista de centros
         else Hay menos de 3 centros (CA-RF-02b)
             S-->>P: Mostrar lista y aviso de pocos resultados
@@ -85,7 +89,7 @@ sequenceDiagram
     end
 ```
 
-![Secuencia E02](../img/U4-E02_Martinez_Jonnatan_Secuencia.png)
+![Secuencia E02](../../img/U4-E02_Martinez_Jonnatan_Secuencia.png)
 
 ---
 
