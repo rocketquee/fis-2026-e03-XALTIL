@@ -3,8 +3,8 @@
 **Proyecto:** XALTIL (Equipo Webtons)  
 **Unidad:** 4 — Modelo de análisis  
 **Fecha:** 2026-12-02  
-**Alumno:** García Villegas Jorge Ignacio (Documentación)  
-**Rol U4:** Documentación  
+**Alumno:** García Villegas Jorge Ignacio (Coordinación)  
+**Rol U4:** Coordinación  
 **Rama:** `u4-jorge-garcia`  
 
 ---
