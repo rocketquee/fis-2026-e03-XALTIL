@@ -76,7 +76,7 @@
 
 ### Diagrama: Modelo conceptual — 8 conceptos del dominio
 
-Enlace al original: https://github.com/usuario/fis-2026-e03-XALTIL/blob/u4-jonnatan-martinez/docs/U4/modelos/U4-E01_Dominio.md
+Enlace al original: https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/modelos/U4-E01_Dominio.md
 
 ```mermaid
 classDiagram
@@ -195,4 +195,4 @@ classDiagram
 
 ## 7. Enlace al original
 
-**Enlace al original:** [PENDIENTE: pegar URL de GitHub del archivo en rama u4-jonnatan-martinez]
+**Enlace al original:** https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/modelos/U4-E01_Dominio.md
