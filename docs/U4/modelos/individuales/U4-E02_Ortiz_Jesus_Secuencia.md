@@ -1,9 +1,10 @@
-U4-E02: Modelo Individual — Nivel de Saturación (RF-03) — XALTIL
-Proyecto: XALTIL (Equipo Webtons)
-Unidad: 4 — Modelo de análisis
-Fecha: 2026-12-01
-Autor: Ortiz Saucedo Jesús Adán (Análisis y QA / Desarrollo)
-Rama: u4-Jesus-Ortiz
+# U4-E02: Modelo Individual — Nivel de Saturación (RF-03) — XALTIL
+
+**Proyecto:** XALTIL (Equipo Webtons)  
+**Unidad:** 4 — Modelo de análisis  
+**Fecha:** 2026-12-01  
+**Autor:** Ortiz Saucedo Jesús Adán (Desarrollo)  
+**Rama:** `u4-Jesus-Ortiz`
 
 ## 1. Alcance y Trazabilidad
 
@@ -53,7 +54,8 @@ classDiagram
     BuscadorCentros --> CentroSalud : consulta
     BuscadorCentros --> CentroSaludDTO : construye
     CentroSalud "1" --> "1" NivelSaturacion : tieneSaturacion
-    CentroSaludDTO "1" --> "1" NivelSaturacion : exponeNivel```
+    CentroSaludDTO "1" --> "1" NivelSaturacion : exponeNivel
+```
 
 ## 3. Diagrama de Secuencia — Consulta de Nivel de Saturación (RF-03)
 
@@ -75,7 +77,8 @@ sequenceDiagram
     BC->>DTO: construirDTOsConSaturacion()
     DTO-->>BC: listaCentrosDTO
     BC-->>UI: List~CentroSaludDTO~
-    UI-->>Paciente: Muestra nivel de saturación (Bajo / Medio / Alto) por centro```
+    UI-->>Paciente: Muestra nivel de saturación (Bajo / Medio / Alto) por centro
+```
 
 ## 4. Ejemplo Concreto de Salida (RF-03 / CA-RF-03)
 
@@ -96,4 +99,4 @@ Enlace al archivo: [https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/u4-Je
 
 ## 7. Uso de IA
 
-Se utilizo solo para estructurar el documento y redactar la sintaxis de los diagramas Mermaid, revisando y ajustando cada clase, mensaje y regla (`RF-03`, `CA-RF-03`, `RG-02`, `RNF-01`, `RG-03`) según lo definido en el proyecto XALTIL y el trabajo del equipo Webtons.
+Se utilizó solo para estructurar el documento y redactar la sintaxis de los diagramas Mermaid, revisando y ajustando cada clase, mensaje y regla (`RF-03`, `CA-RF-03`, `RG-02`, `RNF-01`, `RG-03`) según lo definido en el proyecto XALTIL y el trabajo del equipo Webtons.
