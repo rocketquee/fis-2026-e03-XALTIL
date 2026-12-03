@@ -98,12 +98,16 @@ sequenceDiagram
 
 **Pendientes:** decidir si RF-05 entra en el MVP (Coordinación); confirmar unidad del tiempo y medio de transporte; acordar qué mostrar si la ubicación es reconocida pero no puede calcularse una ruta; precisar la validación de ubicación en clases; y confirmar la diferencia de actor entre el RF (usuario/paciente) y el TO-BE compartido (auxiliar administrativo).
 
-**Enlace al aporte o PR de GitHub:** [PEGAR AQUÍ LA URL DEL PR]
+**Enlace al aporte o PR de GitHub:** https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/11
 
 ## Fuentes
 
-- U3-E02 de Emmanuel Obregón Estrada, «Obtención y redacción de requisitos», RF-05 y aceptación.
-- U3-E01, «Especificación de requisitos — XALTIL», RF-05, CA-RF-05a/b, N-04 y CAP-02.
-- U4-E01, modelo de dominio de XALTIL, conceptos `Busqueda`, `Ubicacion` y `CentroSalud`.
-- Borrador de Desarrollo de U4-E01, operaciones propuestas para `BuscadorCentros`, `CalculadorTraslado` y `CentroSaludDTO`.
+- U3-E02 de Emmanuel Obregón Estrada, “Obtención y redacción de requisites”, RF-05 y aceptación. https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/docs/u3-emmanuel-obregon/docs/U3/U3_E02_EmmanuelObregon_Obtenci%C3%B3nyRedacci%C3%B3n.pdf 
+- U3-E01, “Especificación de requisitos — XALTIL”, RF-05, CA-RF-05a/b, N-04 y CAP-02. https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U3/U3-E01_XALTIL_Requisitos.md 
+- U4-E01, modelo de dominio de XALTIL, conceptos Busqueda, Ubicacion y CentroSalud.
+- Borrador de Desarrollo de U4-E01, operaciones propuestas para BuscadorCentros, CalculadorTraslado y CentroSaludDTO. https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/U4-E01_XALTIL_ModeloAnalisis.pdf 
 - Instrucciones de U4-E02, escenario individual, secuencia, diccionario y decisión/revisión.
+
+## Uso de IA 
+
+Utilicé ChatGPT como apoyo para investigar el tema, organizar mis ideas y mejorar la redacción del trabajo. También me ayudó a detectar errores de ortografía y claridad. Revisé y adapté las sugerencias antes de incorporarlas al documento.
