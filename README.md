@@ -7,7 +7,6 @@ Equipo: Webtons
 * Obregon Estrada Emmanuel -------- Coordinación
 * Ortiz Saucedo Jesús Adán -------- Desarrollo
 
-
 ## Organización
 * docs/U1-E01: expediente del equipo  
 * docs/U1-E02: análisis individuales  
@@ -31,6 +30,23 @@ gestion/Bitacoras/U4/
   U4-E04_Nombre_Apellido_Bitacora.pdf      (uno por integrante)
 ```
 
+### Estructura U5 (Calidad y Cierre)
+```
+docs/U5/
+  U5-E01_XALTIL_CalidadYCierre.pdf        (portada, índice y apartados A-I, incluye G y H individuales)
+  U5-E02_Nombre_Apellido_Analisis.pdf      (apartado G por integrante)
+  U5-E04_Nombre_Apellido_Bitacora.pdf     (apartado H por integrante)
+gestion/
+  acuerdos/
+    NombreProyecto_Acuerdos_Trabajo.pdf *
+  Bitacoras/
+    U1/
+    U2/
+    U3/
+    U4/
+        └── U4-E04_Nombre_Apellido_Bitacora.pdf [I]
+```
+
 ## Reglas de GitHub (obligatorias)
 - **NO trabajar en main** ni hacer force push.
 - **Una sola rama por persona** para E01, E02 y E04: `u4-nombre-apellido` (minúsculas, guiones).
@@ -46,6 +62,10 @@ gestion/Bitacoras/U4/
   - PR y PDF (Emmanuel) → revisa Jonnatan o Jesús
   - Coordinación (Jorge) → revisa Emmanuel
 
-## Seguimiento
-* Trello: [XALTIL](https://trello.com/invite/b/6ab3e1e69ddbfdfb65d743b3/ATTI15901626cd3b02df1fcdb142d9ead4393461F259/xaltil)  
-* Classroom: https://classroom.google.com/u/1/c/ODc1NzMxODg4OTkw?hl=es
+## Seguimiento y colaboración
+- **Trello:** [XALTIL](https://trello.com/invite/b/6ab3e1e69ddbfdfb65d743b3/ATTI15901626cd3b02df1fcdb142d9ead4393461F259/xaltil)
+- **Classroom:** https://classroom.google.com/u/1/c/ODc1NzMxODg4OTkw?hl=es
+- **PR individuales U5:** [Jonattan Martinez](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/28).
+- **Rama U5:** `u5-jonnatan-martinez` (o `u5/aportes`).
+- **Estado actual:** Apartados G (Análisis) y H (Bitácora/Retrospectiva) terminados y subidos en el Pull Request hacia la rama de integración.
+- **PDF del informe:** `U5-E01_XALTIL_CalidadYCierre.pdf` integrado en `main` con apartados A-I completos.
