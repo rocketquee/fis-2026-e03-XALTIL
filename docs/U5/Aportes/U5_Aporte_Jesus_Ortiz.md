@@ -1,1 +1,20 @@
+# Aporte Unidad 5 — Ortiz Saucedo Jesús Adán
 
+- **Rol en Unidad 5:** Desarrollo / Revisión técnica y calidad
+- **Rama de trabajo:** `u4-Jesus-Ortiz` / `main` (Unidad 5)
+- **PR previos integrados:** [#13](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/13), [#19](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/19), [#22](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/22)
+
+## Apartado G · Análisis individual (`U5-E02`)
+
+- **Análisis del proyecto propio (`RF-03`):** En el proyecto XALTIL (Equipo Webtons), el requisito **RF-03**, el modelo [`U4-E02_Ortiz_Jesus_Secuencia.md`](https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/modelos/individuales/U4-E02_Ortiz_Jesus_Secuencia.md) y el flujo de Pull Requests ([PR #13](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/13) y [PR #19](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/19)) definen mostrar el nivel de saturación (`BAJO`, `MEDIO`, `ALTO`) por centro de salud mediante `BuscadorCentros`, `CentroSalud`, `NivelSaturacion` y `CentroSaludDTO`. El problema o riesgo identificado es que los umbrales y tiempos de espera asociados a cada nivel de saturación siguen pendientes de validar, y la frescura de `ultimaActualizacion` no se comprueba explícitamente antes de consultar el nivel en el ciclo. Como consecuencia, podrían mostrarse niveles desactualizados o inconsistentes entre centros, generando traslados innecesarios y desconfianza del paciente. La mejora propuesta es definir criterios explícitos y verificables para `BAJO`, `MEDIO` y `ALTO` y validar la vigencia de `ultimaActualizacion` antes de construir `CentroSaludDTO`, comprobable mediante casos de prueba en la revisión del PR y el informe de calidad.
+
+- **Comparación de enfoques (`MoProSoft` vs. `CMMI`):** Comparando **MoProSoft** y **CMMI** a partir de las fuentes indicadas en la diapositiva 12, ambos marcos buscan mejorar la calidad y el control de los procesos de desarrollo de software, pero difieren en su enfoque y nivel de detalle. CMMI organiza áreas de proceso por niveles de madurez y capacidad con mayor formalidad estructural, mientras que MoProSoft propone una estructura de procesos más acotada y adecuada para organizaciones pequeñas o equipos con recursos limitados. En el contexto de XALTIL, una práctica verificable derivada de esta comparación es aplicar una lista mínima de verificación de revisión —trazabilidad de requisitos, coherencia entre modelos y protección de datos personales en salidas— antes de cerrar cada Pull Request o entrega, comprobable mediante las observaciones registradas en la revisión y el historial del repositorio.
+
+## Apartado H · Bitácora, retrospectiva y transferencia (`U5-E04`)
+
+- **Aportación real:** Revisé el proyecto del equipo InscribeTEC dejando observaciones en calidad documental y diagrama de secuencia, y verifiqué que el reporte general de calidad (`U5-E01`) elaborado por Emmanuel Obregón cumpliera con los requisitos previos y la trazabilidad del proyecto. Verificable en el informe `U5-E01` de XALTIL (`docs/U5/`), los modelos de `docs/U4/` y los PR previos [#13](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/13), [#19](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/19) y [#22](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/22).
+- **Aprendizaje y transferencia:** Comprendí la importancia de auditar requisitos previos y coherencia entre diagramas antes de integrar entregas. Habría aplicado una lista de verificación más sistemática desde el inicio de las revisiones. Quien continúe debe revisar el reporte `U5-E01`, validar los umbrales de `RF-03` y alinear las fuentes editables de `docs/U4/modelos/`.
+
+## Apartado I · Declaración de IA y Referencias
+
+- Se utilizó Google Gemini como apoyo para estructurar el formato Markdown, ajustar la extensión de los apartados conforme a la guía de U5 y verificar la redacción técnica. Todo el contenido, enlaces y evidencias fueron revisados y validados contra los archivos reales del repositorio XALTIL.
