@@ -57,6 +57,3 @@
 - **Observaciones y decisiones:** Ahí calificamos al equipo InscribeTEC y tomamos la decisión de darle observaciones sobre lo que le falta. Consultar también el apartado E del [informe U5](docs/U5-E01_XALTIL_CalidadYCierre.pdf).
 - **Pendientes de continuidad:** consultar el apartado F del mismo [informe U5](docs/U5-E01_XALTIL_CalidadYCierre.pdf).
 - **Siguiente paso prioritario:** reconciliar los modelos editables de U4 con el PDF integrado antes de publicarlos como versión vigente. El pendiente está primero en F y su cierre exige que las fuentes y el PDF coincidan y que los mensajes de secuencia correspondan a operaciones de clases; resolverlo mejora la trazabilidad de los requisitos para el trabajo posterior.
-
-
-
