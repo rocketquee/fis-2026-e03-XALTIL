@@ -46,15 +46,17 @@
 
 - **Trello:** [Tablero del proyecto](https://trello.com/invite/b/6ab3e1e69ddbfdfb65d743b3/ATTI15901626cd3b02df1fcdb142d9ead4393461F259/xaltil).
 - **Actividad principal de U5:** Cierre documental del informe U5-E01. [Consultar tablero](https://trello.com/invite/b/6ab3e1e69ddbfdfb65d743b3/ATTI15901626cd3b02df1fcdb142d9ead4393461F259/xaltil); la tarjeta específica y su URL no se pudieron identificar en las copias recibidas. Resultado: informe E01 con apartados A–I y pendientes de continuidad documentados.
-- **PR individuales U5:** [Emmanuel Obregón Estrada — PR #26](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/26). No se localizaron enlaces a PR U5 de los otros integrantes en los archivos recibidos.
+- **PR individuales U5:** [Jonnatan Martínez Aquino — PR #28](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/28); [Jorge Ignacio García Villegas — PR #27](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/27); [Jesús Adán Ortiz Saucedo — PR #25](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/25); [Emmanuel Obregón Estrada — PR #26](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/26).
 - **Rama de integración U5:** [u5-integracion](https://github.com/rocketquee/fis-2026-e03-XALTIL/tree/u5-integracion) (nombre inferido de la carpeta recibida; no fue posible verificar la rama remota).
 - **PR general hacia main:** [Consultar Pull Requests del repositorio](https://github.com/rocketquee/fis-2026-e03-XALTIL/pulls). No se confirmó un PR general definitivo en los archivos locales.
 
 ## 6. Revisión cruzada y continuidad
 
-- **Proyecto que revisamos:** InscribeTEC, según las aportaciones individuales recibidas.
-- **Proyecto que nos revisó:** No se encontró registro en las copias recibidas.
-- **Observaciones y decisiones:** consultar el apartado E del [informe U5](docs/U5-E01_XALTIL_CalidadYCierre.pdf).
+- **Proyecto que revisamos:** InscribeTEC.
+- **Proyecto que nos revisó:** TeConnect Wievs.
+- **Observaciones y decisiones:** Ahí calificamos al equipo InscribeTEC y tomamos la decisión de darle observaciones sobre lo que le falta. Consultar también el apartado E del [informe U5](docs/U5-E01_XALTIL_CalidadYCierre.pdf).
 - **Pendientes de continuidad:** consultar el apartado F del mismo [informe U5](docs/U5-E01_XALTIL_CalidadYCierre.pdf).
 - **Siguiente paso prioritario:** reconciliar los modelos editables de U4 con el PDF integrado antes de publicarlos como versión vigente. El pendiente está primero en F y su cierre exige que las fuentes y el PDF coincidan y que los mensajes de secuencia correspondan a operaciones de clases; resolverlo mejora la trazabilidad de los requisitos para el trabajo posterior.
+
+
 
