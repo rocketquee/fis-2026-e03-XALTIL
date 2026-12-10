@@ -1,0 +1,7 @@
+# H. Bitácora, retrospectiva y transferencia · U5-E04
+
+## H. Aportación real en U5  
+Redacté las dos cadenas completas del Plan de calidad (B) con requisitos reales RF-01 y RF-06, factores ISO 25010, riesgos, pruebas diseñadas y métricas con fórmula+meta (informe B, Tablas 1–2). Comprobé trazabilidad U3→U4 en autocomprobación E (Tabla 3): RF-01/RF-02 <-> UC-01 y criterios CA-RF-01a/b/CA-RF-02a/b sin discrepancias. Revisé y corregí el flujo de aseguramiento (D) y la Figura 1 (Rama → PR → Revisión → Integración → Verificación). Evidencias: docs/U5/informe_U5-E01.md (secciones B, D, E), PR de integración U5 (pendiente), tarjeta Trello [ACT-71][U5-E01-Análisis].
+
+## Aprendizaje y transferencia  
+Entendí que diseñar pruebas y métricas sin software ejecutable exige separar «prueba diseñada» (situación/acción/resultado) de «ejecución» (evidencia real) — error frecuente en U3. Haría distinto: validar criterios U3 contra modelos U4 antes de escribir B, no en paralelo. Quien continúe debe: (1) cerrar la discrepancia secuencia-equipo vs secuencia-individual (pendiente F, fila 1) alineando participantes y operaciones en PR de U4-E01; (2) confirmar P-04 (autorización/privacidad) para completar RNF-01 y CA-RNF-01; (3) usar U4-E02_Martinez_Jonnatan_Secuencia.md (§4, Tabla operaciones) como base para U4-E01_Clases.md en rama u4-jesus-ortiz.
