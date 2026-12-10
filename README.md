@@ -15,8 +15,8 @@
 
 | Nombre y apellido | U1 | U2 | U3 | U4 | U5 |
 |---|---|---|---|---|---|
-| Obregón Estrada Emmanuel | Coordinación | Coordinación | Coordinación | Calidad y Documentación | Documentación |
-| Martínez Aquino Jonnatan | Análisis | Análisis | Desarrollo / prototipo | Análisis | Análisis |
+| Obregón Estrada Emmanuel | Análisis | Coordinación | Coordinación | Calidad y Documentación | Documentación |
+| Martínez Aquino Jonnatan | Coordinación | Análisis | Desarrollo / prototipo | Análisis | Análisis |
 | Ortiz Saucedo Jesús Adán | Desarrollo | Desarrollo | Análisis y QA / revisión | Desarrollo | Desarrollo |
 | García Villegas Jorge Ignacio | Calidad y Documentación | Calidad y Documentación | Documentación | Coordinación | Coordinación |
 
