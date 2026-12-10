@@ -103,7 +103,7 @@ PSP ofrece métodos para planear, medir y administrar el trabajo individual; TSP
 
 ### Aportación real en U5
 
-En U5 coordiné el informe E01: revisé las instrucciones, organicé las aportaciones individuales recibidas y cotejé el PDF U4 con sus fuentes editables. Evidencia: `revision.docx`, apartados E y F; PR de integración: “pon dicho enlace aqui”.
+En U5 coordiné el informe E01: revisé las instrucciones, organicé las aportaciones individuales recibidas y cotejé el PDF U4 con sus fuentes editables. Evidencia: `U5-E01_XALTIL_CalidadYContinuidad`, apartados E y F; PR de integración: (https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/26). 
 
 ### Aprendizaje y transferencia
 
