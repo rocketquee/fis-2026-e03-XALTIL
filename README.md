@@ -48,7 +48,7 @@
 - **Actividad principal de U5:** Cierre documental del informe U5-E01. [Consultar tablero](https://trello.com/invite/b/6ab3e1e69ddbfdfb65d743b3/ATTI15901626cd3b02df1fcdb142d9ead4393461F259/xaltil); la tarjeta específica y su URL no se pudieron identificar en las copias recibidas. Resultado: informe E01 con apartados A–I y pendientes de continuidad documentados.
 - **PR individuales U5:** [Jonnatan Martínez Aquino — PR #28](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/28); [Jorge Ignacio García Villegas — PR #27](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/27); [Jesús Adán Ortiz Saucedo — PR #25](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/25); [Emmanuel Obregón Estrada — PR #26](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/26).
 - **Rama de integración U5:** [u5-integracion](https://github.com/rocketquee/fis-2026-e03-XALTIL/tree/u5-integracion) (nombre inferido de la carpeta recibida; no fue posible verificar la rama remota).
-- **PR general hacia main:** [Consultar Pull Requests del repositorio]([https://github.com/rocketquee/fis-2026-e03-XALTIL/pulls](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/31)). 
+- **PR general hacia main:** [PR general]¨(https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/31)). 
 
 ## 6. Revisión cruzada y continuidad
 
