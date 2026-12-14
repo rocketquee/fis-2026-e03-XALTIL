@@ -44,11 +44,22 @@ Tabla 2. Cadena de calidad para RF-06. Fuente: U3-E01, RF-06, CA-RF-06a/b y RG-0
 
 Nivel propuesto: integración entre gestor, consulta de disponibilidad y persistencia, más aceptación contra CA-RF-06a/b. Es una prueba diseñada; no se ejecutó porque el paquete no incluye un sistema funcional (ISTQB, 2024).
 
-# C. Seguridad y protección de información
+# C. Seguridad, protección de información y mantenimiento
 
-El activo protegido comprende nombre y contacto del paciente, así como el vínculo entre una persona y sus solicitudes. Se propone esta matriz de permisos: (1) cualquier visitante, sin iniciar sesión, consulta solo datos del centro; no recibe identificadores, contacto ni folios vinculados a una persona; (2) el paciente autenticado consulta únicamente sus propias solicitudes y los datos mínimos para gestionarlas; (3) el personal autenticado de un centro consulta solo solicitudes de ese centro y los campos necesarios para atenderlas; (4) administración técnica gestiona cuentas y permisos, sin acceso ordinario al contenido de solicitudes. Lecturas y cambios deben asociarse a una cuenta; errores y bitácoras técnicas no deben copiar datos personales. Son permisos propuestos, no una autorización legal validada: U3 P-04 sigue pendiente y el equipo debe acordar verificación de identidad, responsables del centro, retención y excepciones antes de implementar. La prueba futura usará cuentas por perfil e intentará accesos permitidos y prohibidos, incluida la consulta de solicitudes ajenas y datos desde resultados públicos (Equipo Webtons, 2026b, RNF-01/P-04; Souppaya et al., 2022).
+## C.1 Seguridad y protección de información
 
-# C. Mantenimiento de la propuesta
+El activo protegido comprende nombre y contacto del paciente, así como el vínculo entre una persona y sus solicitudes. Son permisos propuestos, no una autorización legal validada: U3 P-04 sigue pendiente y el equipo debe acordar verificación de identidad, responsables del centro, retención y excepciones antes de implementar.
+
+| Perfil | Datos permitidos | Restricciones de acceso | Trazabilidad y bitácora |
+| --- | --- | --- | --- |
+| Visitante (sin iniciar sesión) | Solo datos públicos del centro (nombre, ubicación, saturación, espera, traslado, disponibilidad) | No recibe identificadores, contacto ni folios vinculados a una persona | Consultas públicas sin exposición de datos personales (RNF-01 / RG-03) |
+| Paciente autenticado | Únicamente sus propias solicitudes y los datos mínimos para gestionarlas | Bloqueado para consultar solicitudes o datos de otros pacientes | Lecturas y cambios asociados a la cuenta; errores sin copiar datos personales |
+| Personal autenticado de un centro | Solo solicitudes asignadas a su propio centro y campos necesarios para atenderlas | Sin acceso a solicitudes de otros centros ni a historial ajeno | Acciones registradas por cuenta autorizada del centro |
+| Administración técnica | Gestión de cuentas, roles y permisos del sistema | Sin acceso ordinario al contenido de las solicitudes | Bitácoras técnicas con identificador de evento, sin datos personales de pacientes |
+
+La prueba futura usará cuentas por perfil e intentará accesos permitidos y prohibidos, incluida la consulta de solicitudes ajenas y datos desde resultados públicos (Equipo Webtons, 2026b, RNF-01/P-04; Souppaya et al., 2022).
+
+## C.2 Mantenimiento de la propuesta
 
 Un cambio probable es que un centro modifique cómo reporta saturación, espera o disponibilidad. Se detectaría mediante una comunicación del centro; su representante confirmaría la regla y frecuencia nuevas. El equipo actualizaría RG-02, RF-03/RF-04, criterios y modelos de dominio, clases y secuencia. La revisión del PR cotejaría esos cambios con U3 y el U4 integrado; se cerraría al coincidir requisitos, fuentes editables y PDF, con la revisión registrada (Equipo Webtons, 2026b, 2026d).
 
@@ -71,7 +82,7 @@ Tabla 3. Autocomprobación del proyecto. Fuente: revisión de los archivos U3 y 
 | Aspecto comprobado | Ubicación | Resultado / decisión | Acción y comprobación |
 | --- | --- | --- | --- |
 | Trazabilidad de búsqueda | U3-E01 RF-01/RF-02 y CA-RF-01a/b, CA-RF-02a/b; U4-E01 integrado, pp. 4-6. | Los requisitos de búsqueda se reflejan en UC-01; no se detectó discrepancia en los elementos cotejados. | Al actualizar U4, conservar los ID y verificar que cada rama de UC-01 corresponda con el criterio respectivo. |
-| Alcance del prototipo y versión vigente de U4 | U3, prototipo; U4-E01 integrado, pp. 14-17; fuentes editables U4, Clases y Secuencia. | El prototipo muestra inicio de sesión, historial y datos clínicos no especificados en U3. El PDF incluye modelos de clases y secuencia; las fuentes editables recibidas aún son plantillas. | Confirmar la fuente vigente. Ajustar el prototipo al alcance acordado o aprobar requisitos adicionales; cotejar fuentes editables y PDF antes de publicar. |
+| Alcance del prototipo y versión vigente de U4 | U3, prototipo vigente (`U3_Prototipo_XALTIL_Recorrido.png` y `.drawio`); U4-E01 integrado, pp. 14-17; fuentes editables U4, Clases y Secuencia. | El PDF obsoleto de prototipo con inicio de sesión e historial fue retirado en favor del recorrido vigente en `.png`/`.drawio`, alineado con `01 → 02 → 03A/03B → 04`. En U4, los editables y el PDF requieren mantener sincronización continua. | Conservar el recorrido `.png`/`.drawio` como fuente vigente y cotejar que cada ajuste en U3-E01 o en U4 mantenga coincidencia entre fuentes editables y PDF antes de publicar. |
 
 La segunda fila documenta una discrepancia de versiones, no una función implementada.
 
@@ -81,9 +92,9 @@ Tabla 4. Pendientes para continuidad. Fuente: U3-E01, U4-E01 y editables del paq
 
 | Pendiente y punto de partida | Acción del siguiente equipo | Criterio de cierre |
 | --- | --- | --- |
-| Reconciliar modelos U4 y fuentes editables. PDF integrado U4-E01, pp. 14-17; (https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/U4-E01_Xaltil_ModeloAnalisis.pdf) docs/U4/modelos/U4-E01_Clases.md y U4-E01_Secuencia.md. (https://github.com/rocketquee/fis-2026-e03-XALTIL/tree/main/docs/U4/modelos) | Comparar las fuentes editables con el PDF integrado; completar Clases/Secuencia o regenerar el PDF desde los editables vigentes. Registrar la revisión en PR. | Los diagramas fuente y el PDF corresponden a una misma versión; cada mensaje de Secuencia tiene operación en Clases y CA-RF-06b no crea una solicitud. |
-| Resolver supuestos de usuarios, centros y privacidad. U3-E01, B1/B4 (P-01 a P-06), D (RG-01 a RG-03); (https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U3/U3-E01_XALTIL_Requisitos.md) U4-E01, pp. 15-16. (https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/U4-E01_Xaltil_ModeloAnalisis.pdf) | Consultar pacientes/familiares y representantes de centros; definir quién puede ver cada dato personal, cómo se verifica identidad, reglas de actualización y prioridades del MVP; registrar fuente, fecha y decisión. | Las decisiones quedan registradas con fuente, fecha y responsable; permisos, RF/RNF y criterios actualizados mantienen correspondencia con U4. |
-| Cerrar diferencia de alcance en el prototipo. U3-E01 A.4 y G.2. (https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U3/Prototipo/U3_Prototipo_Xaltil_Recorrido.pdf) | Revisar cada pantalla; quitar funciones fuera de alcance o acordar requisitos y criterios nuevos; verificar que no se expongan datos personales. | El recorrido coincide con los requisitos vigentes, y una inspección documentada confirma que los datos personales no aparecen en vistas públicas. |
+| Reconciliar modelos U4 y fuentes editables. PDF integrado U4-E01, pp. 14-17; (https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/U4-E01_XALTIL_ModeloAnalisis.pdf) docs/U4/modelos/U4-E01_Clases.md y U4-E01_Secuencia.md. (https://github.com/rocketquee/fis-2026-e03-XALTIL/tree/main/docs/U4/modelos) | Comparar las fuentes editables con el PDF integrado; completar Clases/Secuencia o regenerar el PDF desde los editables vigentes. Registrar la revisión en PR. | Los diagramas fuente y el PDF corresponden a una misma versión; cada mensaje de Secuencia tiene operación en Clases y CA-RF-06b no crea una solicitud. |
+| Resolver supuestos de usuarios, centros y privacidad. U3-E01, B1/B4 (P-01 a P-06), D (RG-01 a RG-03); (https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U3/U3-E01_XALTIL_Requisitos.md) U4-E01, pp. 15-16. (https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/U4-E01_XALTIL_ModeloAnalisis.pdf) | Consultar pacientes/familiares y representantes de centros; definir quién puede ver cada dato personal, cómo se verifica identidad, reglas de actualización y prioridades del MVP; registrar fuente, fecha y decisión. | Las decisiones quedan registradas con fuente, fecha y responsable; permisos, RF/RNF y criterios actualizados mantienen correspondencia con U4. |
+| Validar el estado 04 provisional del prototipo vigente. U3-E01 A.4 y G.2; prototipo en PNG/drawio (https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U3/Prototipo/U3_Prototipo_XALTIL_Recorrido.png) | Revisar si el estado 04 («Consulta de solicitud») requiere un RF propio o se retira del MVP; confirmar con usuarios que el flujo `01 → 02 → 03A/03B` no exponga datos personales. | El recorrido coincide con los requisitos vigentes, y una inspección documentada confirma que los datos personales no aparecen en vistas públicas. |
 
 # G. Análisis individual (U5-E02)
 
@@ -91,9 +102,9 @@ Tabla 4. Pendientes para continuidad. Fuente: U3-E01, U4-E01 y editables del paq
 
 ### Análisis del proyecto propio
 
-En este informe (F, Tabla 3, y G, pendiente 1) documenté una discrepancia verificable: el PDF integrado de U4 incluye diagramas de clases y secuencia, pero U4-E01_Clases.md y U4-E01_Secuencia.md recibidos conservan notas de «plantilla mínima» y pendientes por completar. Referencias al PDF integrado y a las dos fuentes editables disponibles en el repositorio del proyecto.
+En este informe (E, Tabla 4, y F, pendiente 1) documenté una discrepancia verificable entre el PDF integrado de U4 y las fuentes editables `U4-E01_Clases.md` y `U4-E01_Secuencia.md`. Referencias al PDF integrado y a las dos fuentes editables disponibles en el repositorio del proyecto.
 
-PDF integrado: https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/U4-E01_Xaltil_ModeloAnalisis.pdf Clases: https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/modelos/U4-E01_Clases.md Secuencia: https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/modelos/U4-E01_Secuencia.md
+PDF integrado: https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/U4-E01_XALTIL_ModeloAnalisis.pdf Clases: https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/modelos/U4-E01_Clases.md Secuencia: https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/modelos/U4-E01_Secuencia.md
 
 El riesgo es que el PDF y las fuentes no representen la misma versión y los cambios siguientes carezcan de trazabilidad. Propongo reconciliar los editables con el PDF mediante PR y verificar que cada mensaje de Secuencia tenga operación pública equivalente en Clases antes de integrar.
 
@@ -107,7 +118,7 @@ PSP ofrece métodos para planear, medir y administrar el trabajo individual; TSP
 
 ### Aportación real en U5
 
-En U5 coordiné la preparación del informe U5-E01_XALTIL_CalidadyCierre, revisé la presentación, organicé las aportaciones individuales G/H recibidas y cotejé la diferencia entre el PDF U4 y sus fuentes editables. Evidencia de mi cambio individual: PR #26 (https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/26).
+En U5 coordiné la preparación del informe `U5-E01_XALTIL_CalidadYCierre.pdf`, revisé la presentación, organicé las aportaciones individuales G/H recibidas y cotejé la diferencia entre el PDF U4 y sus fuentes editables. Evidencia de mi cambio individual: PR #26 (https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/26).
 
 ### Aprendizaje y transferencia
 
@@ -121,13 +132,13 @@ Se utilizó ChatGPT para localizar y sintetizar materiales, redactar el borrador
 
 ## Fuentes del proyecto
 
-Equipo Webtons. (2026a). U2-E01: Inicio del modelado del negocio - Proyecto XALTIL. https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U2/U2-E01_Xaltil_ModeloNegocio.md
+Equipo Webtons. (2026a). U2-E01: Inicio del modelado del negocio - Proyecto XALTIL. https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U2/U2-E01_XALTIL_ModeloNegocio.md
 
 Equipo Webtons. (2026b). U3-E01: Especificación de requisitos - XALTIL. https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U3/U3-E01_XALTIL_Requisitos.md
 
-Equipo Webtons. (2026c). Prototipo XALTIL: recorrido [PDF]. https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U3/Prototipo/U3_Prototipo_Xaltil_Recorrido.pdf
+Equipo Webtons. (2026c). Prototipo XALTIL: recorrido de baja fidelidad [PNG / draw.io]. https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U3/Prototipo/U3_Prototipo_XALTIL_Recorrido.png
 
-Equipo Webtons. (2026d). U4-E01: Modelo de análisis de equipo - XALTIL [PDF]. https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/U4-E01_Xaltil_ModeloAnalisis.pdf
+Equipo Webtons. (2026d). U4-E01: Modelo de análisis de equipo - XALTIL [PDF]. https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/U4-E01_XALTIL_ModeloAnalisis.pdf
 
 Equipo Webtons. (s. f.). README del proyecto: reglas de revisión e integración, y fuentes editables U4 de casos de uso, dominio, clases y secuencia. https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/README.md
 

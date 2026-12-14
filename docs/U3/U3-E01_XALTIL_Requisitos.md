@@ -209,23 +209,23 @@ Ordenado por prioridad y dependencias reales (no por ID). En U3 las tareas son d
 
 | Orden | ID | Actividad (tarea del equipo) | Prioridad | Depende de | Trello |
 |---|---|---|---|---|---|
-| 1 | RF-01 | Documentar y verificar el requisito de búsqueda por ubicación y especialidad. | P1 | Ninguno | Tarjetas «Redactar Catálogo de Requisitos (E)» y «Definir Criterios de Aceptación (F)» · URL: [pegar] |
-| 2 | RF-02 | Documentar el requisito de lista de centros. | P1 | RF-01 | Tarjetas «Redactar Catálogo de Requisitos (E)» y «Definir Criterios de Aceptación (F)» · URL: [pegar] |
-| 3 | RF-03 | Documentar el requisito de nivel de saturación. | P1 | RF-02 | Tarjetas «Redactar Catálogo de Requisitos (E)» y «Definir Criterios de Aceptación (F)» · URL: [pegar] |
-| 4 | RF-04 | Documentar el requisito de tiempo de espera. | P1 | RF-02 | Tarjetas «Redactar Catálogo de Requisitos (E)» y «Definir Criterios de Aceptación (F)» · URL: [pegar] |
-| 5 | RF-06 | Documentar el requisito de solicitud de turno y caso sin disponibilidad. | P1 | RF-02 | Tarjetas «Redactar Catálogo de Requisitos (E)» y «Definir Criterios de Aceptación (F)» · URL: [pegar] |
-| 6 | RNF-01 | Documentar y definir la prueba de protección de datos personales. | P1 | Ninguno | Tarjetas «Redactar Catálogo de Requisitos (E)» y «Definir Criterios de Aceptación (F)» · URL: [pegar] |
-| 7 | RF-05 | Documentar el requisito de tiempo de traslado. | P2 | RF-01, RF-02 | Tarjetas «Redactar Catálogo de Requisitos (E)» y «Definir Criterios de Aceptación (F)» · URL: [pegar] |
-| 8 | RF-07 | Documentar el requisito de confirmación con folio. | P2 | RF-06 | Tarjetas «Redactar Catálogo de Requisitos (E)» y «Definir Criterios de Aceptación (F)» · URL: [pegar] |
+| 1 | RF-01 | Documentar y verificar el requisito de búsqueda por ubicación y especialidad. | P1 | Ninguno | [ACT-37 · Identificación y alcance](https://trello.com/c/OnrZEZL1/61-act-37u3-e01-a-identificaci%C3%B3n-y-alcance) |
+| 2 | RF-02 | Documentar el requisito de lista de centros. | P1 | RF-01 | [ACT-38 · Iniciar especificación A-C](https://trello.com/c/CCe0a7af/58-act-38u3-e01-iniciar-especificaci%C3%B3n-de-requisitos-a-c) |
+| 3 | RF-03 | Documentar el requisito de nivel de saturación. | P1 | RF-02 | [ACT-36 · Organización del alcance](https://trello.com/c/HjPKx2OA/63-act-36u3-e01-c-organizaci%C3%B3n-del-alcance-ruta-a-o-b) |
+| 4 | RF-04 | Documentar el requisito de tiempo de espera. | P1 | RF-02 | [ACT-32 · Crear rama y archivo base A-I](https://trello.com/c/Pcbx9MmW/60-act-32u3-e01-crear-rama-y-archivo-base-del-markdown-a-i) |
+| 5 | RF-06 | Documentar el requisito de solicitud de turno y caso sin disponibilidad. | P1 | RF-02 | [ACT-39 · 4 vistas del prototipo](https://trello.com/c/x0vvO2Pi/67-act-39u3-e01-identificar-las-4-vistas-del-prototipo-y-herramientas) |
+| 6 | RNF-01 | Documentar y definir la prueba de protección de datos personales. | P1 | Ninguno | [ACT-33 · Rama individual y borrador](https://trello.com/c/DNeqHm30/66-act-33u3-e01-crear-rama-individual-y-borrador-de-aporte) |
+| 7 | RF-05 | Documentar el requisito de tiempo de traslado. | P2 | RF-01, RF-02 | [ACT-46 · Subir borrador de aporte](https://trello.com/c/9qSs54vP/69-act-46u3-e01-subir-borrador-de-aporte-individual) |
+| 8 | RF-07 | Documentar el requisito de confirmación con folio. | P2 | RF-06 | [ACT-37 · Identificación y alcance](https://trello.com/c/OnrZEZL1/61-act-37u3-e01-a-identificaci%C3%B3n-y-alcance) |
 
 
 ### G.2 Boceto del recorrido prioritario
 
 **Nombre del recorrido:** recorrido del usuario mediante wireframes de baja fidelidad. Los datos mostrados (centros, tiempos, folio) son **ficticios** y solo ilustran la estructura. No es una aplicación funcional.
 
-![Recorrido de XALTIL](U3/U3_Prototipo_XALTIL_Recorrido.png)
+![Recorrido de XALTIL](Prototipo/U3_Prototipo_XALTIL_Recorrido.png)
 
-**Archivo:** `docs/U3/prototipo/U3_Prototipo_XALTIL_Recorrido.png`
+**Archivo:** `docs/U3/Prototipo/U3_Prototipo_XALTIL_Recorrido.png` (editable: `docs/U3/Prototipo/U3_Prototipo_XALTIL_Recorrido.drawio`)
 
 | Estado | Qué representa | Requisitos | Flecha de salida |
 |---|---|---|---|
@@ -256,9 +256,10 @@ Ordenado por prioridad y dependencias reales (no por ID). En U3 las tareas son d
 
 | Versión | Fecha | Motivo / cambio | IDs afectados | Decisión | Enlace al PR |
 |---|---|---|---|---|---|
-| 0.1 | 2026-11-03 | Estructura inicial A–I y documentación preliminar. | Todos | Creación del documento | Pendiente |
-| 0.2 | 2026-11-16 | Corrección tras revisión contra el material de clase: B1–B4, IDs de necesidades, autores, criterios con alternativas, RNF-01 verificable, prioridades, backlog, trazabilidad y boceto. | RF-01 a RF-07, RNF-01 | RF-05 baja a P2; RF-06 y RF-07 se reformulan; F-02 a F-04 pasan a plan (B1) | Pendiente |
-| 1.0 | Pendiente | Integración final con consultas reales y revisión entre pares. | — | — | Pendiente |
+| 0.1 | 2026-11-03 | Estructura inicial A–I y documentación preliminar. | Todos | Creación del documento | [PR #2](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/2) |
+| 0.2 | 2026-11-16 | Corrección tras revisión contra el material de clase: B1–B4, IDs de necesidades, autores, criterios con alternativas, RNF-01 verificable, prioridades, backlog, trazabilidad y boceto. | RF-01 a RF-07, RNF-01 | RF-05 baja a P2; RF-06 y RF-07 se reformulan; F-02 a F-04 pasan a plan (B1) | [PR #3](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/3) |
+| 0.3 | 2026-12-14 | Actualización del prototipo (`.png`/`.drawio`), enlace corregido en G.2 y URLs de Trello en G.1. | RF-01 a RF-07, G.1, G.2 | Se integra boceto vigente sin funciones fuera de alcance y se vinculan tarjetas ACT | [PR #46](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/46) / [PR #60](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/60) |
+| 1.0 | Pendiente | Validación en campo con pacientes y centros de salud. | — | Pendiente de evidencia de campo (B1/B4) | Pendiente de validación |
 
 ### H.3 Revisión entre pares
 
@@ -270,7 +271,7 @@ Antes de marcar un requisito como validado, otro integrante revisa que:
 - tenga prioridad justificada y criterio de aceptación;
 - no duplique una regla del dominio ni otro requisito.
 
-**Estado de revisión:** pendiente de revisión entre integrantes (PR abierto o por abrir).
+**Estado de revisión:** documentos de U3 integrados vía PR (#2, #3, #46, #48, #58, #60); la actualización de enlaces G.1/G.2 queda sujeta a aprobación cruzada en el PR de cierre U5.
 
 ---
 

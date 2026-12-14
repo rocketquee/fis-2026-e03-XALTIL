@@ -176,7 +176,7 @@ classDiagram
 
 ## 5. Enlace al original
 
-**Enlace al original:** [https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/u4-Jesus-Ortiz/docs/U4/modelos/U4-E01_Clases.md]
+**Enlace al original:** https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/modelos/U4-E01_Clases.md
 
 ---
 
