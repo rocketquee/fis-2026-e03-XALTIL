@@ -47,7 +47,7 @@
 
 - **Trello:** [Tablero del proyecto](https://trello.com/invite/b/6ab3e1e69ddbfdfb65d743b3/ATTI15901626cd3b02df1fcdb142d9ead4393461F259/xaltil).
 - **Actividad principal de U5:** Cierre documental del informe U5-E01 (tarjeta Trello de Análisis `ACT-71`, por vincular con su URL directa desde el tablero). Resultado: informe E01 con apartados A–I y pendientes de continuidad documentados.
-- **PR previos de U5 (primera entrega):** [Jesús Adán Ortiz Saucedo — PR #25](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/25); [Emmanuel Obregón Estrada — PR #26](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/26); [Jorge Ignacio García Villegas — PR #27](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/27); [Jonnatan Martínez Aquino — PR #29](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/29).
+- **PR previos de U5 (primera entrega e integración):** [Jesús Adán Ortiz Saucedo — PR #25](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/25); [Emmanuel Obregón Estrada — PR #26](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/26) y [PR #69](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/69); [Jorge Ignacio García Villegas — PR #27](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/27); [Jonnatan Martínez Aquino — PR #29](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/29).
 - **Rama de integración U5:** [u5-integracion](https://github.com/rocketquee/fis-2026-e03-XALTIL/tree/u5-integracion).
 - **PRs definitivos de cierre U5:** pendientes de abrir con revisión y `Approve` cruzado desde cada rama personal hacia `u5-integracion` y PR final hacia `main` (referencia previa: [PR #31](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/31), [PR #54](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/54)).
 
