@@ -1,4 +1,4 @@
-# U4-E01: Diagrama de Secuencia (Escenario Principal) — XALTIL
+# U4-E01: Diagrama de Secuencia (Escenario Principal) — XALTIL.
 
 **Proyecto:** XALTIL (Equipo Webtons)  
 **Unidad:** 4 — Modelo de análisis  

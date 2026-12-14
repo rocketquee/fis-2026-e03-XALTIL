@@ -1,4 +1,4 @@
-# U4-E01: Diagrama de Clases — XALTIL
+# U4-E01: Diagrama de Clases — XALTIL.
 
 **Proyecto:** XALTIL (Equipo Webtons)  
 **Unidad:** 4 — Modelo de análisis  
