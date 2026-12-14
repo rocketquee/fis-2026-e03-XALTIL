@@ -82,7 +82,7 @@ Tabla 4. Pendientes para continuidad. Fuente: U3-E01, U4-E01 y editables del paq
 | Pendiente y punto de partida | Acción del siguiente equipo | Criterio de cierre |
 | --- | --- | --- |
 | Reconciliar modelos U4 y fuentes editables. PDF integrado U4-E01, pp. 14-17; (https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/U4-E01_Xaltil_ModeloAnalisis.pdf) docs/U4/modelos/U4-E01_Clases.md y U4-E01_Secuencia.md. (https://github.com/rocketquee/fis-2026-e03-XALTIL/tree/main/docs/U4/modelos) | Comparar las fuentes editables con el PDF integrado; completar Clases/Secuencia o regenerar el PDF desde los editables vigentes. Registrar la revisión en PR. | Los diagramas fuente y el PDF corresponden a una misma versión; cada mensaje de Secuencia tiene operación en Clases y CA-RF-06b no crea una solicitud. |
-| Resolver supuestos de usuarios, centros y privacidad. U3-E01, B1/B4 (P-01 a P-06), D (RG-01 a RG-03); (https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U3/U3-E01_XALTIL_Requisitos.md) U4-E01, pp. 15-16. (https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/U4-E01_XALTIL_ModeloAnalisis.pdf) | Consultar pacientes/familiares y representantes de centros; definir quién puede ver cada dato personal, cómo se verifica identidad, reglas de actualización y prioridades del MVP; registrar fuente, fecha y decisión. | Las decisiones quedan registradas con fuente, fecha y responsable; permisos, RF/RNF y criterios actualizados mantienen correspondencia con U4. |
+| Resolver supuestos de usuarios, centros y privacidad. U3-E01, B1/B4 (P-01 a P-06), D (RG-01 a RG-03); (https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U3/U3-E01_XALTIL_Requisitos.md) U4-E01, pp. 15-16. (https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/U4-E01_Xaltil_ModeloAnalisis.pdf) | Consultar pacientes/familiares y representantes de centros; definir quién puede ver cada dato personal, cómo se verifica identidad, reglas de actualización y prioridades del MVP; registrar fuente, fecha y decisión. | Las decisiones quedan registradas con fuente, fecha y responsable; permisos, RF/RNF y criterios actualizados mantienen correspondencia con U4. |
 | Cerrar diferencia de alcance en el prototipo. U3-E01 A.4 y G.2. (https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U3/Prototipo/U3_Prototipo_Xaltil_Recorrido.pdf) | Revisar cada pantalla; quitar funciones fuera de alcance o acordar requisitos y criterios nuevos; verificar que no se expongan datos personales. | El recorrido coincide con los requisitos vigentes, y una inspección documentada confirma que los datos personales no aparecen en vistas públicas. |
 
 # G. Análisis individual (U5-E02)
@@ -93,7 +93,7 @@ Tabla 4. Pendientes para continuidad. Fuente: U3-E01, U4-E01 y editables del paq
 
 En este informe (F, Tabla 3, y G, pendiente 1) documenté una discrepancia verificable: el PDF integrado de U4 incluye diagramas de clases y secuencia, pero U4-E01_Clases.md y U4-E01_Secuencia.md recibidos conservan notas de «plantilla mínima» y pendientes por completar. Referencias al PDF integrado y a las dos fuentes editables disponibles en el repositorio del proyecto.
 
-PDF integrado: https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/U4-E01_XALTIL_ModeloAnalisis.pdf Clases: https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/modelos/U4-E01_Clases.md Secuencia: https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/modelos/U4-E01_Secuencia.md
+PDF integrado: https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/U4-E01_Xaltil_ModeloAnalisis.pdf Clases: https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/modelos/U4-E01_Clases.md Secuencia: https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/modelos/U4-E01_Secuencia.md
 
 El riesgo es que el PDF y las fuentes no representen la misma versión y los cambios siguientes carezcan de trazabilidad. Propongo reconciliar los editables con el PDF mediante PR y verificar que cada mensaje de Secuencia tenga operación pública equivalente en Clases antes de integrar.
 
@@ -127,7 +127,7 @@ Equipo Webtons. (2026b). U3-E01: Especificación de requisitos - XALTIL. https:/
 
 Equipo Webtons. (2026c). Prototipo XALTIL: recorrido [PDF]. https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U3/Prototipo/U3_Prototipo_Xaltil_Recorrido.pdf
 
-Equipo Webtons. (2026d). U4-E01: Modelo de análisis de equipo - XALTIL [PDF]. https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/U4-E01_XALTIL_ModeloAnalisis.pdf
+Equipo Webtons. (2026d). U4-E01: Modelo de análisis de equipo - XALTIL [PDF]. https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/U4-E01_Xaltil_ModeloAnalisis.pdf
 
 Equipo Webtons. (s. f.). README del proyecto: reglas de revisión e integración, y fuentes editables U4 de casos de uso, dominio, clases y secuencia. https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/README.md
 
