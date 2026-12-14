@@ -86,7 +86,7 @@ La mejora se comprobará mediante la comparación entre el tiempo estimado de es
 ### 4. Fuentes consultadas y suposiciones por comprobar
 
 **Fuentes consultadas:**
-- Documentación inicial del proyecto elaborada por el equipo Webtons en la Unidad 1 (`docs/U1/U1-E01_Xaltil_Propuesta.pdf`, `docs/U1/U1-E01_Xaltil_Acta.pdf` y `docs/U1/U1-E01_Xaltil_Metodología.pdf`).
+- Documentación inicial del proyecto elaborada por el equipo Webtons en la Unidad 1 (`docs/U1/U1-E01_XALTIL_Propuesta.pdf`, `docs/U1/U1-E01_XALTIL_Acta.pdf` y `docs/U1/U1-E01_XALTIL_Metodologia.pdf`).
 - Revisión documental del proyecto en Unidades 2 y 3 (`U2-E01` y `U3-E01_XALTIL_Requisitos.md`).
 - **Nota de transparencia:** A la fecha no se han realizado entrevistas formales con personal hospitalario ni mediciones de campo respaldadas en el repositorio; por ello, las consultas en campo, los supuestos operativos y las cifras de desempeño se registran como *Pendiente de comprobar* o *Pendiente de medir*.
 
@@ -261,7 +261,7 @@ El sistema debe permitir visualizar el nivel de saturación estimado, el tiempo 
 - **Coherencia interna:** El problema concreto, el alcance, los indicadores (*Pendiente de medir*), la propuesta de valor, los pasos AS-IS, la mejora TO-BE, los recorridos, el requisito y la prueba propuesta son coherentes entre sí y no contienen mediciones en tiempo real ni entrevistas de campo no respaldadas.
 - **Diagramas UML:** El diagrama AS-IS (`DIAGRAMAS.pdf`, p. 1) muestra únicamente el proceso actual sin funciones futuras de XALTIL, en carriles para los responsables reales. El diagrama TO-BE (`DIAGRAMAS.pdf`, p. 2) separa explícitamente las acciones en tres carriles (`Paciente o familiar`, `Personal (recepción y administrativo)` y `Sistema XALTIL`), con guardas `[Sí]`/`[No]`, uniones y retornos.
 - **Supuestos y fuentes:** Las fuentes de U1 quedaron documentadas y todas las validaciones pendientes con hospitales/personal permanecen explícitamente marcadas como *Pendiente de comprobar* o *Pendiente de medir*.
-- **Publicación y revisión:** Conforme a los acuerdos del equipo (`gestion/acuerdos/Xaltil_Acuerdos_Trabajo.pdf`), los cambios se someten a revisión del equipo y del responsable de Calidad y Documentación (U2: García Villegas Jorge Ignacio) para su publicación en la rama `main`.
+- **Publicación y revisión:** Conforme a los acuerdos del equipo (`gestion/acuerdos/XALTIL_Acuerdos_Trabajo.pdf`), los cambios se someten a revisión del equipo y del responsable de Calidad y Documentación (U2: García Villegas Jorge Ignacio) para su publicación en la rama `main`.
 
 ---
 *Ingeniería de Software (SCC-1007) — Equipo Webtons.*
