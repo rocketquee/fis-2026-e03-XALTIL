@@ -37,7 +37,7 @@
 | Trabajo | Enlace al original o carpeta |
 |---|---|
 | U2: procesos AS-IS y TO-BE | [Modelo editable U2-E01](docs/U2/U2-E01_Xaltil_ModeloNegocio.md) · [Diagramas en PDF](docs/U2/DIAGRAMAS.pdf) |
-| U3: prototipo o wireframes | [Recorrido del prototipo en PDF](docs/U3/Prototipo/U3_Prototipo_Xaltil_Recorrido.pdf). No se encontró el archivo fuente editable en las copias revisadas. |
+| U3: prototipo o wireframes | [Recorrido del prototipo en PDF](docs/U3/Prototipo/U3_Prototipo_Xaltil_Recorrido.pdf). [Recorrido del prototipo en PNG](docs/U3/Prototipo/U3_Prototipo_XALTIL_Recorrido.png). |
 | U4: casos de uso, dominio, clases y secuencia del proyecto | [Carpeta de modelos editables](docs/U4/modelos/) |
 
 **Pruebas:** diseñadas, no ejecutadas; consultar el apartado B del informe U5.
