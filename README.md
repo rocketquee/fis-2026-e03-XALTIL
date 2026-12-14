@@ -28,7 +28,7 @@
 |---|---|---|
 | U1 | Problema, propuesta y organización del equipo; se generaron acta, metodología, propuesta y análisis individuales. | [Evidencias U1](docs/U1/) |
 | U2 | Se describieron los procesos AS-IS y TO-BE y la propuesta de valor del negocio. | [Modelo editable](docs/U2/U2-E01_Xaltil_ModeloNegocio.md) · [Diagramas](docs/U2/DIAGRAMAS.pdf) |
-| U3 | Se especificaron requisitos, reglas y criterios de aceptación y se documentó el recorrido del prototipo. | [Requisitos](docs/U3/U3-E01_XALTIL_Requisitos.md) · [Recorrido del prototipo](docs/U3/Prototipo/U3_Prototipo_XALTIL_Recorrido.png) |
+| U3 | Se especificaron requisitos, reglas y criterios de aceptación y se documentó el recorrido del prototipo. | [Requisitos](docs/U3/U3-E01_XALTIL_Requisitos.md) · [Recorrido del prototipo](docs/U3/Prototipo/U3_Prototipo_Xaltil_Recorrido.pdf) |
 | U4 | Se integraron los modelos de casos de uso, dominio, clases y secuencia; la comparación con fuentes editables queda como continuidad en U5-F. | [Informe U4](docs/U4/U4-E01_Xaltil_ModeloAnalisis.pdf) |
 | U5 | Se documentaron el plan de calidad, revisión cruzada, continuidad, aportaciones individuales y referencias. | [U5-E01_XALTIL_CalidadYCierre.pdf](docs/U5/U5-E01_Xaltil_CalidadYCierre.pdf) |
 
