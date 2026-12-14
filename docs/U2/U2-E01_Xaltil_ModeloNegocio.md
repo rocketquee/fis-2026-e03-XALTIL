@@ -7,7 +7,7 @@
 **Fecha:** 07/10/2026  
 **Fecha de revisión de calidad:** 05/11/2026  
 **Fecha de actualización:** 14/12/2026  
-**Responsable de Documentación (U2):** García Villegas Jorge Ignacio  
+**Responsable de Documentación (U2):** Martínez Aquino Jonnatan  
 **Tarjeta de Trello:** `[ACT-12][U2-E01] Modelar el negocio del proyecto`
 
 | Integrante | Rol en Unidad 2 |
