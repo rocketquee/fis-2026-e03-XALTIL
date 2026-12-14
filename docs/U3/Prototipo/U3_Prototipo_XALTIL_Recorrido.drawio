@@ -1,0 +1,199 @@
+<mxfile host="app.diagrams.net" modified="2026-12-13T22:52:00.000Z" agent="XALTIL-U3" version="24.0.0" type="device">
+  <diagram id="xaltil-recorrido" name="Recorrido XALTIL">
+    <mxGraphModel dx="1620" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Título y subtítulo -->
+        <mxCell id="title_main" value="XALTIL · Recorrido del usuario mediante wireframes de baja fidelidad" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="18" width="1480" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="title_sub" value="Datos ficticios · Borrador pendiente de validar · No es una aplicación funcional" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="40" y="50" width="1480" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- Estado 01 · Inicio -->
+        <mxCell id="card_01" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=2;arcSize=5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="300" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_01" value="  01 · Inicio" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F6D6E;strokeColor=#0F6D6E;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=left;verticalAlign=middle;arcSize=12;" vertex="1" parent="card_01">
+          <mxGeometry x="0" y="0" width="300" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="t_01" value="XALTIL" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=17;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="card_01">
+          <mxGeometry x="16" y="48" width="268" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="d_01" value="Encuentra un centro de salud antes de salir de casa." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;fontColor=#1E293B;" vertex="1" parent="card_01">
+          <mxGeometry x="16" y="78" width="268" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="in1_01" value="  Ubicación: (escribe aquí)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#334155;fontSize=12;align=left;verticalAlign=middle;" vertex="1" parent="card_01">
+          <mxGeometry x="16" y="124" width="268" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="in2_01" value="  Especialidad: Medicina general" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#334155;fontSize=12;align=left;verticalAlign=middle;" vertex="1" parent="card_01">
+          <mxGeometry x="16" y="168" width="268" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="btn_01" value="Buscar centros" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E3A5F;strokeColor=#1E3A5F;fontColor=#FFFFFF;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;arcSize=14;" vertex="1" parent="card_01">
+          <mxGeometry x="16" y="216" width="268" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="ft_01" value="RF-01" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#0F6D6E;" vertex="1" parent="card_01">
+          <mxGeometry x="16" y="324" width="268" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- Estado 02 · Acción -->
+        <mxCell id="card_02" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=2;arcSize=5;" vertex="1" parent="1">
+          <mxGeometry x="440" y="90" width="300" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_02" value="  02 · Acción" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F6D6E;strokeColor=#0F6D6E;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=left;verticalAlign=middle;arcSize=12;" vertex="1" parent="card_02">
+          <mxGeometry x="0" y="0" width="300" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="t_02" value="Centros encontrados" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=17;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="card_02">
+          <mxGeometry x="16" y="48" width="268" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c2a_box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1;" vertex="1" parent="card_02">
+          <mxGeometry x="16" y="84" width="268" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c2a_t1" value="Centro A · Saturación: Bajo" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="card_02">
+          <mxGeometry x="24" y="88" width="252" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="c2a_t2" value="Espera: 20 min · Traslado: 10 min" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;" vertex="1" parent="card_02">
+          <mxGeometry x="24" y="106" width="252" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="c2a_btn" value="Solicitar turno" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E3A5F;strokeColor=#1E3A5F;fontColor=#FFFFFF;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;arcSize=18;" vertex="1" parent="card_02">
+          <mxGeometry x="168" y="128" width="108" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c2b_box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1;" vertex="1" parent="card_02">
+          <mxGeometry x="16" y="164" width="268" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c2b_t1" value="Centro B · Saturación: Medio" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="card_02">
+          <mxGeometry x="24" y="168" width="252" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="c2b_t2" value="Espera: 45 min · Traslado: 15 min" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;" vertex="1" parent="card_02">
+          <mxGeometry x="24" y="186" width="252" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="c2b_btn" value="Solicitar turno" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E3A5F;strokeColor=#1E3A5F;fontColor=#FFFFFF;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;arcSize=18;" vertex="1" parent="card_02">
+          <mxGeometry x="168" y="208" width="108" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c2c_box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1;" vertex="1" parent="card_02">
+          <mxGeometry x="16" y="244" width="268" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c2c_t1" value="Centro C · Saturación: Alto" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="card_02">
+          <mxGeometry x="24" y="248" width="252" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="c2c_t2" value="Espera: No disp. · Traslado: 8 min" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;" vertex="1" parent="card_02">
+          <mxGeometry x="24" y="266" width="252" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="c2c_btn" value="Solicitar turno" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E3A5F;strokeColor=#1E3A5F;fontColor=#FFFFFF;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;arcSize=18;" vertex="1" parent="card_02">
+          <mxGeometry x="168" y="288" width="108" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ft_02" value="RF-02 a RF-06" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#0F6D6E;" vertex="1" parent="card_02">
+          <mxGeometry x="16" y="324" width="268" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- Estado 03A · Éxito -->
+        <mxCell id="card_03a" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=2;arcSize=5;" vertex="1" parent="1">
+          <mxGeometry x="860" y="90" width="300" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_03a" value="  03A · Éxito" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#15803D;strokeColor=#15803D;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=left;verticalAlign=middle;arcSize=12;" vertex="1" parent="card_03a">
+          <mxGeometry x="0" y="0" width="300" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="t_03a" value="Solicitud registrada" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=17;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="card_03a">
+          <mxGeometry x="16" y="48" width="268" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="d_03a" value="Tu solicitud de turno fue registrada correctamente." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;fontColor=#1E293B;" vertex="1" parent="card_03a">
+          <mxGeometry x="16" y="80" width="268" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="fl_03a" value="Folio: T-0001" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#1E293B;" vertex="1" parent="card_03a">
+          <mxGeometry x="16" y="122" width="268" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="btn_03a" value="Ver estado de solicitud" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E3A5F;strokeColor=#1E3A5F;fontColor=#FFFFFF;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;arcSize=14;" vertex="1" parent="card_03a">
+          <mxGeometry x="16" y="158" width="268" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="ft_03a" value="RF-07" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#15803D;" vertex="1" parent="card_03a">
+          <mxGeometry x="16" y="324" width="268" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- Estado 04 · Consulta -->
+        <mxCell id="card_04" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=2;arcSize=5;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="90" width="300" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_04" value="  04 · Consulta" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#64748B;strokeColor=#64748B;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=left;verticalAlign=middle;arcSize=12;" vertex="1" parent="card_04">
+          <mxGeometry x="0" y="0" width="300" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="t_04" value="Estado de solicitud" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=17;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="card_04">
+          <mxGeometry x="16" y="48" width="268" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="fl_04" value="Folio: T-0001" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#1E293B;" vertex="1" parent="card_04">
+          <mxGeometry x="16" y="82" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="st_04" value="Estado: REGISTRADA" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#1E293B;" vertex="1" parent="card_04">
+          <mxGeometry x="16" y="108" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="bg_04" value="PROVISIONAL · pendiente de validar" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDE68A;strokeColor=none;fontColor=#92400E;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="card_04">
+          <mxGeometry x="16" y="142" width="268" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ft_04" value="Sin RF propio (propuesta)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#475569;" vertex="1" parent="card_04">
+          <mxGeometry x="16" y="324" width="268" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- Estado 03B · Error -->
+        <mxCell id="card_03b" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=2;arcSize=5;" vertex="1" parent="1">
+          <mxGeometry x="440" y="545" width="300" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_03b" value="  03B · Error" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B91C1C;strokeColor=#B91C1C;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=left;verticalAlign=middle;arcSize=12;" vertex="1" parent="card_03b">
+          <mxGeometry x="0" y="0" width="300" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="t_03b" value="No se pudo solicitar" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=17;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="card_03b">
+          <mxGeometry x="16" y="48" width="268" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="d1_03b" value="Este centro no tiene disponibilidad." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#1E293B;" vertex="1" parent="card_03b">
+          <mxGeometry x="16" y="80" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="d2_03b" value="No se registró ninguna solicitud." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#1E293B;" vertex="1" parent="card_03b">
+          <mxGeometry x="16" y="106" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="btn_03b" value="← Elegir otro centro" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E3A5F;strokeColor=#1E3A5F;fontColor=#FFFFFF;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;arcSize=14;" vertex="1" parent="card_03b">
+          <mxGeometry x="16" y="142" width="268" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="ft_03b" value="RF-06 · RG-01" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#B91C1C;" vertex="1" parent="card_03b">
+          <mxGeometry x="16" y="240" width="268" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- Flechas de recorrido -->
+        <mxCell id="edge_buscar" value="Buscar" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B45309;strokeWidth=3;endArrow=classic;endFill=1;fontColor=#9A3412;fontSize=12;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.58;exitDx=0;exitDy=0;entryX=0;entryY=0.58;entryDx=0;entryDy=0;" edge="1" parent="1" source="card_01" target="card_02">
+          <mxGeometry x="-0.05" y="16" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_condisp" value="Con&#xa;disponibilidad" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B45309;strokeWidth=3;endArrow=classic;endFill=1;fontColor=#9A3412;fontSize=12;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="card_02" target="card_03a">
+          <mxGeometry x="0" y="22" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_verestado" value="Ver estado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B45309;strokeWidth=3;endArrow=classic;endFill=1;fontColor=#9A3412;fontSize=12;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.58;exitDx=0;exitDy=0;entryX=0;entryY=0.58;entryDx=0;entryDy=0;" edge="1" parent="1" source="card_03a" target="card_04">
+          <mxGeometry x="0" y="16" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_sindisp" value="Sin&#xa;disponibilidad" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B91C1C;strokeWidth=3;endArrow=classic;endFill=1;fontColor=#B91C1C;fontSize=12;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.32;exitY=1;exitDx=0;exitDy=0;entryX=0.32;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="card_02" target="card_03b">
+          <mxGeometry x="0" y="-44" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_elegir" value="Elegir otro centro" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B91C1C;strokeWidth=3;endArrow=classic;endFill=1;fontColor=#B91C1C;fontSize=12;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.68;exitY=0;exitDx=0;exitDy=0;entryX=0.68;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="card_03b" target="card_02">
+          <mxGeometry x="0" y="-56" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
