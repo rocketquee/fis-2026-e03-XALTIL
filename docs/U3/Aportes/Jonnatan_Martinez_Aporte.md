@@ -65,7 +65,7 @@
 ## 5. Aporte al boceto (rol Desarrollo)
 
 - Cuatro momentos del recorrido: 01 Inicio, 02 Acción, 03 Respuesta (03A éxito y 03B error) y 04 Consulta.
-- Archivo: `docs/U3/prototipo/U3_Prototipo_XALTIL_Recorrido.png`.
+- Archivo: `docs/U3/Prototipo/U3_Prototipo_XALTIL_Recorrido.png` (editable: `docs/U3/Prototipo/U3_Prototipo_XALTIL_Recorrido.drawio`).
 - El estado 04 queda como **provisional, pendiente de validar**, porque no tiene un RF propio.
 - Los datos del boceto (centros, tiempos, folio) son ficticios.
 

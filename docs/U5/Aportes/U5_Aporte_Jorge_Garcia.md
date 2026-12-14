@@ -3,9 +3,9 @@
 - **Proyecto:** XALTIL  **Equipo:** Webtons
 - **Rol en Unidad 5:** Coordinación
 - **Rama de trabajo:** `u4-Jorge-Garcia` / `main` (Unidad 5)
-- **PR previos integrados:** [https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/24]
+- **PR previos integrados:** https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/24
 
-- ## G. Análisis individual U5-E02 — Jorge Ignacio García Villegas
+## G. Análisis individual U5-E02 — Jorge Ignacio García Villegas
 
 En el proyecto **XALTIL** (Equipo Webtons), el requisito **RF-04** (documentado en `U4-E02_Garcia_Jorge_Secuencia.md`, enlace: [PR #24 - fis-2026-e03-XALTIL](https://github.com/rocketquee/fis-2026-e03-XALTIL/pull/24)) define mostrar el tiempo estimado de espera de cada centro de salud cuando exista información para calcularlo, e indicar «No disponible» cuando no exista, complementando la saturación de **RF-03**.
 * **Problema o riesgo identificado:** El origen de los datos de espera, el método de estimación, la unidad de tiempo y la frecuencia de actualización siguen pendientes de validar. Como consecuencia, podrían mostrarse tiempos desactualizados, imprecisos o inconsistentes entre centros, generando traslados innecesarios y desconfianza en el paciente al comparar opciones.
@@ -30,4 +30,4 @@ Ambos enfoques se complementan, pero resulta prioritario reforzar la **coordinac
 ---
 ## I - Declaración de uso de IA
 
-** Se utilizo ChatGPT para apoyo al estructurar el contenido y darle formato al archivo en Markdown.
+Se utilizó ChatGPT para apoyo al estructurar el contenido y darle formato al archivo en Markdown.

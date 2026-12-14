@@ -15,11 +15,11 @@
 | **RF de origen** | RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-07 | Documentado en `docs/U3` |
 | **Proceso TO-BE de origen** | Consultar disponibilidad y solicitar turno (3 carriles: Paciente/familiar, Personal recepción/admin, Sistema XALTIL) | Documentado en `docs/U2` |
 | **Boceto U3 (Prototipo)** | Estados 01 → 02 → 03A(éxito con folio) /03B(sin disponibilidad → elegir otro centro) | Documentado en `docs/U3/Prototipo` |
-| **Clases (U4-E01_Clases.md)** | `GestorTurnos.solicitarTurno()`, `CentroSalud.hayDisponibilidad()`, `SolicitudTurno.confirmar()`, `SolicitudTurno.rechazarSinDisponibilidad()` | Alineado |
+| **Clases (U4-E01_Clases.md)** | `GestorTurnos.solicitarTurno()`, `CentroSalud.hayDisponibilidad()`, `SolicitudTurno.confirmar()` (sin creación ni registro en rama sin disponibilidad) | Alineado |
 
 ---
 
-## 2. Diagrama de Secuencia (Mermaid) — PLANTILLA MÍNIMA
+## 2. Diagrama de Secuencia (Mermaid)
 
 ```mermaid
 sequenceDiagram
@@ -44,8 +44,6 @@ sequenceDiagram
             GT-->>UI: confirmacionTurno(folio, centroNombre, estado=CONFIRMADA)
             UI-->>Paciente: Muestra confirmación con folio (RF-07, sin datos sensibles)
         else disponible == false (CA-RF-06b / RG-01)
-            GT->>ST: new SolicitudTurno()
-            GT->>ST: rechazarSinDisponibilidad()
             GT-->>UI: errorSinDisponibilidad("Este centro no tiene disponibilidad")
             UI-->>Paciente: Muestra aviso + opción "Elegir otro centro"
         end
@@ -57,7 +55,7 @@ sequenceDiagram
 
 ## 3. Enlace al original
 
-**Enlace al original:** [https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/u4-Jesus-Ortiz/docs/U4/modelos/U4-E01_Secuencia.md]
+**Enlace al original:** https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/modelos/U4-E01_Secuencia.md
 
 ---
 
