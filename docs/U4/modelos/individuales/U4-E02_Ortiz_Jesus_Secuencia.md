@@ -87,7 +87,7 @@ sequenceDiagram
 - **Centro con saturación `ALTO`:** `"CS-03"` — `"Hospital General Norte"` -> `nivelSaturacion: ALTO`, `tiempoEsperaEstimado: 75` min.
 
 ## 5. Enlace al archivo
-Enlace al archivo: [https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/u4-Jesus-Ortiz/docs/U4/modelos/individuales/U4-E02_Ortiz_Jesus_RF03.md]
+Enlace al archivo: https://github.com/rocketquee/fis-2026-e03-XALTIL/blob/main/docs/U4/modelos/individuales/U4-E02_Ortiz_Jesus_Secuencia.md
 
 ## 6. Pendientes de validar
 
