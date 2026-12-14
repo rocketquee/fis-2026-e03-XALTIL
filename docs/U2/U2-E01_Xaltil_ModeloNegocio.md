@@ -6,16 +6,16 @@
 **Proyecto:** XALTIL  
 **Fecha:** 07/10/2026  
 **Fecha de revisión de calidad:** 05/11/2026  
-**Fecha de actualización:** 12/12/2026  
+**Fecha de actualización:** 14/12/2026  
 **Responsable de Documentación (U2):** García Villegas Jorge Ignacio  
 **Tarjeta de Trello:** `[ACT-12][U2-E01] Modelar el negocio del proyecto`
 
 | Integrante | Rol en Unidad 2 |
 | :--- | :--- |
-| García Villegas Jorge Ignacio | Calidad y Documentación |
-| Martínez Aquino Jonnatan | Análisis |
-| Obregón Estrada Emmanuel | Coordinación |
-| Ortiz Saucedo Jesús Adán | Desarrollo |
+| García Villegas Jorge Ignacio | Analisis |
+| Martínez Aquino Jonnatan | Calidad y Documentación |
+| Obregón Estrada Emmanuel | Desarrollo |
+| Ortiz Saucedo Jesús Adán | Coordinación |
 
 ---
 
@@ -119,8 +119,6 @@ En la situación actual no existe una herramienta unificada de consulta ni funci
 | **5** | Personal de recepción | Si hay disponibilidad (`[Sí]`), informa al paciente y le asigna un turno en mostrador; si no hay cupo (`[No]`), informa la falta de espacio y el paciente busca otro centro reiniciando la consulta. |
 | **6** | Paciente o familiar | Espera su turno en la sala de espera del centro de salud hasta ser atendido. |
 
-![Diagrama AS-IS del proceso actual](img/U2-E01_AS-IS.png)
-
 ```mermaid
 flowchart LR
     subgraph Paciente["Paciente o familiar"]
@@ -144,7 +142,7 @@ flowchart LR
     ALT_R --> ALT_P
 ```
 
-**Figura 1.** Diagrama de actividad AS-IS del proceso actual. Elaboración propia. Representa únicamente la situación vigente sin funciones de XALTIL y con carriles para los responsables reales (`Paciente o familiar` y `Personal de recepción`). Disponible en [DIAGRAMAS.pdf](DIAGRAMAS.pdf) (página 1) y en `img/U2-E01_AS-IS.png` (asegúrate de exportar la página 1 del PDF a `img/U2-E01_AS-IS.png` si deseas mostrar la imagen PNG).
+**Figura 1.** Diagrama de actividad AS-IS del proceso actual. Elaboración propia. Representa únicamente la situación vigente sin funciones de XALTIL y con carriles para los responsables reales (`Paciente o familiar` y `Personal de recepción`). Disponible en [DIAGRAMAS.pdf](DIAGRAMAS.pdf) (página 1).
 
 **Decisión y regla del proceso actual (AS-IS):**
 - **Condición que se comprueba:** `¿Hay disponibilidad?`
@@ -168,8 +166,6 @@ El sistema XALTIL centraliza la información estimada de ocupación y tiempos de
 | **Publicación de ocupación** | El registro local permanece interno en mostrador sin consulta previa para el paciente. | El personal actualiza estimaciones de ocupación y disponibilidad en XALTIL para mantener la consulta actualizada. |
 | **Verificación de disponibilidad** | Se descubre hasta llegar físicamente al mostrador del centro de salud. | Se consulta en línea antes de salir y se verifica nuevamente antes de confirmar el turno. |
 | **Manejo de falta de cupo** | El paciente ya realizó el traslado y debe desplazarse a otro centro desde cero. | Si no hay centros o no se confirma el cupo, el paciente ajusta la búsqueda o elige otro centro en la misma plataforma antes de salir. |
-
-![Diagrama TO-BE del proceso propuesto](img/U2-E01_TO-BE.png)
 
 ```mermaid
 flowchart TB
@@ -209,7 +205,7 @@ flowchart TB
     REG --> CONF_P
 ```
 
-**Figura 2.** Diagrama de actividad TO-BE del proceso propuesto. Elaboración propia. Separa las responsabilidades en tres carriles UML (`Paciente o familiar`, `Personal (recepción y administrativo)` y `Sistema XALTIL`), con decisiones explícitas (`[Sí]` / `[No]`), nodos de unión y retornos tras ajuste o falta de cupo. Disponible en [DIAGRAMAS.pdf](DIAGRAMAS.pdf) (página 2) y en `img/U2-E01_TO-BE.png` (asegúrate de exportar la página 2 del PDF a `img/U2-E01_TO-BE.png` si deseas mostrar la imagen PNG).
+**Figura 2.** Diagrama de actividad TO-BE del proceso propuesto. Elaboración propia. Separa las responsabilidades en tres carriles UML (`Paciente o familiar`, `Personal (recepción y administrativo)` y `Sistema XALTIL`), con decisiones explícitas (`[Sí]` / `[No]`), nodos de unión y retornos tras ajuste o falta de cupo. Disponible en [DIAGRAMAS.pdf](DIAGRAMAS.pdf) (página 2).
 
 **Decisiones y reglas del proceso propuesto (TO-BE):**
 - **Decisión 1 (`¿Hay centro disponible?`):**
@@ -263,7 +259,7 @@ El sistema debe permitir visualizar el nivel de saturación estimado, el tiempo 
 ### 8. Verificación del avance
 
 - **Coherencia interna:** El problema concreto, el alcance, los indicadores (*Pendiente de medir*), la propuesta de valor, los pasos AS-IS, la mejora TO-BE, los recorridos, el requisito y la prueba propuesta son coherentes entre sí y no contienen mediciones en tiempo real ni entrevistas de campo no respaldadas.
-- **Diagramas UML:** El diagrama AS-IS (`img/U2-E01_AS-IS.png` y `DIAGRAMAS.pdf`, p. 1) muestra únicamente el proceso actual sin funciones futuras de XALTIL, en carriles para los responsables reales. El diagrama TO-BE (`img/U2-E01_TO-BE.png` y `DIAGRAMAS.pdf`, p. 2) separa explícitamente las acciones en tres carriles (`Paciente o familiar`, `Personal (recepción y administrativo)` y `Sistema XALTIL`), con guardas `[Sí]`/`[No]`, uniones y retornos.
+- **Diagramas UML:** El diagrama AS-IS (`DIAGRAMAS.pdf`, p. 1) muestra únicamente el proceso actual sin funciones futuras de XALTIL, en carriles para los responsables reales. El diagrama TO-BE (`DIAGRAMAS.pdf`, p. 2) separa explícitamente las acciones en tres carriles (`Paciente o familiar`, `Personal (recepción y administrativo)` y `Sistema XALTIL`), con guardas `[Sí]`/`[No]`, uniones y retornos.
 - **Supuestos y fuentes:** Las fuentes de U1 quedaron documentadas y todas las validaciones pendientes con hospitales/personal permanecen explícitamente marcadas como *Pendiente de comprobar* o *Pendiente de medir*.
 - **Publicación y revisión:** Conforme a los acuerdos del equipo (`gestion/acuerdos/Xaltil_Acuerdos_Trabajo.pdf`), los cambios se someten a revisión del equipo y del responsable de Calidad y Documentación (U2: García Villegas Jorge Ignacio) para su publicación en la rama `main`.
 
